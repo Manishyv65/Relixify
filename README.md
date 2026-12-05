@@ -74,6 +74,4 @@ Relixify is a wellness companion, not a substitute for professional medical or m
 
 ## Author
 
-## Author
-
 **Manish Kumar** - https://github.com/Manishyv65
