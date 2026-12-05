@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relixify - Wellness Mood Tracker</title>
+    <meta name="description" content="A calming, wellness-focused mood tracking companion with journaling, meditation, and mindfulness features">
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Optimized font loading -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="data:application/json,{
+        &quot;name&quot;: &quot;Relixify Wellness Tracker&quot;,
+        &quot;short_name&quot;: &quot;Relixify&quot;,
+        &quot;description&quot;: &quot;Wellness-focused mood tracking companion&quot;,
+        &quot;start_url&quot;: &quot;/&quot;,
+        &quot;display&quot;: &quot;standalone&quot;,
+        &quot;theme_color&quot;: &quot;#667eea&quot;,
+        &quot;background_color&quot;: &quot;#f8fafc&quot;,
+        &quot;icons&quot;: [
+            {&quot;src&quot;: &quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%23667eea'/%3E%3C/svg%3E&quot;, &quot;sizes&quot;: &quot;192x192&quot;, &quot;type&quot;: &quot;image/svg+xml&quot;}
+        ]
+    }">
+    
+    <style>
+        :root {
+            /* Color System - Calm and Wellness-focused */
+            --primary-50: #f0f9ff;
+            --primary-100: #e0f2fe;
+            --primary-200: #bae6fd;
+            --primary-300: #7dd3fc;
+            --primary-400: #38bdf8;
+            --primary-500: #0ea5e9;
+            --primary-600: #0284c7;
+            --primary-700: #0369a1;
+            --primary-800: #075985;
+            --primary-900: #0c4a6e;
+            
+            --secondary-50: #fdf4ff;
+            --secondary-100: #fae8ff;
+            --secondary-200: #f5d0fe;
+            --secondary-300: #f0abfc;
+            --secondary-400: #e879f9;
+            --secondary-500: #d946ef;
+            --secondary-600: #c026d3;
+            --secondary-700: #a21caf;
+            --secondary-800: #86198f;
+            --secondary-900: #701a75;
+            
+            --success-50: #f0fdf4;
+            --success-100: #dcfce7;
+            --success-200: #bbf7d0;
+            --success-300: #86efac;
+            --success-400: #4ade80;
+            --success-500: #22c55e;
+            --success-600: #16a34a;
+            --success-700: #15803d;
+            --success-800: #166534;
+            --success-900: #14532d;
+            
+            --warning-50: #fffbeb;
+            --warning-100: #fef3c7;
+            --warning-200: #fde68a;
+            --warning-300: #fcd34d;
+            --warning-400: #fbbf24;
+            --warning-500: #f59e0b;
+            --warning-600: #d97706;
+            --warning-700: #b45309;
+            --warning-800: #92400e;
+            --warning-900: #78350f;
+            
+            --error-50: #fef2f2;
+            --error-100: #fee2e2;
+            --error-200: #fecaca;
+            --error-300: #fca5a5;
+            --error-400: #f87171;
+            --error-500: #ef4444;
+            --error-600: #dc2626;
+            --error-700: #b91c1c;
+            --error-800: #991b1b;
+            --error-900: #7f1d1d;
+            
+            /* Neutral Colors */
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            
+            /* Semantic Colors */
+            --bg-primary: var(--gray-50);
+            --bg-secondary: #ffffff;
+            --bg-tertiary: var(--gray-100);
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --bg-overlay: rgba(0, 0, 0, 0.1);
+            
+            --text-primary: var(--gray-900);
+            --text-secondary: var(--gray-600);
+            --text-tertiary: var(--gray-500);
+            --text-inverse: #ffffff;
+            
+            --border-primary: var(--gray-200);
+            --border-secondary: var(--gray-300);
+            --border-focus: var(--primary-500);
+            
+            /* Typography */
+            --font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-family-display: 'Poppins', var(--font-family-primary);
+            
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 1.875rem;
+            --font-size-4xl: 2.25rem;
+            
+            --font-weight-light: 300;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            
+            --line-height-tight: 1.25;
+            --line-height-normal: 1.5;
+            --line-height-relaxed: 1.75;
+            
+            /* Spacing */
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-5: 1.25rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-10: 2.5rem;
+            --space-12: 3rem;
+            --space-16: 4rem;
+            --space-20: 5rem;
+            
+            /* Border Radius */
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+            --radius-full: 9999px;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            
+            /* Backdrop Blur */
+            --backdrop-blur: blur(8px);
+            --backdrop-blur-lg: blur(16px);
+            
+            /* Z-index */
+            --z-dropdown: 1000;
+            --z-sticky: 1020;
+            --z-fixed: 1030;
+            --z-modal-backdrop: 1040;
+            --z-modal: 1050;
+            --z-popover: 1060;
+            --z-tooltip: 1070;
+            
+            /* Transitions */
+            --transition-fast: 150ms ease-in-out;
+            --transition-normal: 250ms ease-in-out;
+            --transition-slow: 350ms ease-in-out;
+        }
+        
+        /* Dark theme support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: var(--gray-900);
+                --bg-secondary: var(--gray-800);
+                --bg-tertiary: var(--gray-700);
+                --bg-card: rgba(30, 41, 59, 0.8);
+                --bg-overlay: rgba(0, 0, 0, 0.3);
+                
+                --text-primary: var(--gray-100);
+                --text-secondary: var(--gray-300);
+                --text-tertiary: var(--gray-400);
+                
+                --border-primary: var(--gray-700);
+                --border-secondary: var(--gray-600);
+            }
+        }
+        
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        
+        /* Reset and base styles */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            text-size-adjust: 100%;
+        }
+        
+        body {
+            font-family: var(--font-family-primary);
+            font-size: var(--font-size-base);
+            line-height: var(--line-height-normal);
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            min-height: 100vh;
+            padding-bottom: 5rem; /* Space for bottom navigation */
+            transition: background-color var(--transition-normal);
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-family-display);
+            font-weight: var(--font-weight-semibold);
+            line-height: var(--line-height-tight);
+            margin-bottom: var(--space-4);
+        }
+        
+        h1 { font-size: var(--font-size-3xl); }
+        h2 { font-size: var(--font-size-2xl); }
+        h3 { font-size: var(--font-size-xl); }
+        h4 { font-size: var(--font-size-lg); }
+        
+        p {
+            margin-bottom: var(--space-4);
+            color: var(--text-secondary);
+        }
+        
+        /* Button styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            padding: var(--space-3) var(--space-6);
+            font-family: var(--font-family-primary);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            text-decoration: none;
+            border: none;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:focus {
+            outline: 2px solid var(--border-focus);
+            outline-offset: 2px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            color: var(--text-inverse);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-600), var(--primary-700));
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-primary);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--border-secondary);
+            transform: translateY(-1px);
+        }
+        
+        .btn-soft {
+            background: var(--primary-50);
+            color: var(--primary-700);
+            border: 1px solid var(--primary-200);
+        }
+        
+        .btn-soft:hover {
+            background: var(--primary-100);
+            border-color: var(--primary-300);
+        }
+        
+        /* Card styles */
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+        }
+        
+        .card-header {
+            margin-bottom: var(--space-6);
+        }
+        
+        .card-title {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .card-subtitle {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin-bottom: 0;
+        }
+        
+        /* Layout */
+        .container {
+            max-width: 768px;
+            margin: 0 auto;
+            padding: var(--space-4);
+        }
+        
+        .section {
+            margin-bottom: var(--space-8);
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: var(--space-8);
+            padding: var(--space-6) var(--space-4);
+        }
+        
+        .header-title {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .header-subtitle {
+            font-size: var(--font-size-base);
+            color: var(--text-secondary);
+            margin-bottom: 0;
+        }
+        
+        /* Mood Selection Styles */
+        .mood-selector {
+            margin-bottom: var(--space-8);
+        }
+        
+        .mood-toggle {
+            display: flex;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-1);
+            margin-bottom: var(--space-6);
+        }
+        
+        .mood-toggle button {
+            flex: 1;
+            padding: var(--space-2) var(--space-4);
+            border: none;
+            background: none;
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .mood-toggle button.active {
+            background: var(--primary-500);
+            color: var(--text-inverse);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .mood-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+        
+        .mood-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: var(--space-6);
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-primary);
+            border-radius: var(--radius-xl);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-align: center;
+        }
+        
+        .mood-item:hover {
+            border-color: var(--primary-300);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .mood-item.selected {
+            border-color: var(--primary-500);
+            background: var(--primary-50);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .mood-emoji {
+            font-size: var(--font-size-4xl);
+            margin-bottom: var(--space-3);
+            line-height: 1;
+        }
+        
+        .mood-label {
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            color: var(--text-primary);
+            margin-bottom: var(--space-1);
+        }
+        
+        .mood-description {
+            font-size: var(--font-size-xs);
+            color: var(--text-tertiary);
+            line-height: var(--line-height-normal);
+        }
+        
+        /* Mood List View */
+        .mood-list {
+            display: none;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+        
+        .mood-list.active {
+            display: flex;
+        }
+        
+        .mood-list-item {
+            display: flex;
+            align-items: center;
+            padding: var(--space-4);
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-primary);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .mood-list-item:hover {
+            border-color: var(--primary-300);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .mood-list-item.selected {
+            border-color: var(--primary-500);
+            background: var(--primary-50);
+        }
+        
+        .mood-list-emoji {
+            font-size: var(--font-size-2xl);
+            margin-right: var(--space-4);
+        }
+        
+        .mood-list-content {
+            flex: 1;
+        }
+        
+        .mood-list-label {
+            font-weight: var(--font-weight-medium);
+            color: var(--text-primary);
+            margin-bottom: var(--space-1);
+        }
+        
+        .mood-list-description {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        /* Radial Selector */
+        .mood-radial {
+            display: none;
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto var(--space-6);
+        }
+        
+        .mood-radial.active {
+            display: block;
+        }
+        
+        .mood-radial-item {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-size: var(--font-size-xl);
+        }
+        
+        .mood-radial-item:hover {
+            border-color: var(--primary-300);
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .mood-radial-item.selected {
+            border-color: var(--primary-500);
+            background: var(--primary-50);
+            transform: scale(1.2);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        /* Intensity Slider */
+        .intensity-slider {
+            margin-bottom: var(--space-6);
+        }
+        
+        .intensity-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-3);
+            font-weight: var(--font-weight-medium);
+            color: var(--text-primary);
+        }
+        
+        .intensity-value {
+            background: var(--primary-100);
+            color: var(--primary-700);
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+        }
+        
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: var(--radius-full);
+            background: var(--bg-tertiary);
+            outline: none;
+            appearance: none;
+            cursor: pointer;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: var(--radius-full);
+            background: var(--primary-500);
+            cursor: pointer;
+            border: 3px solid var(--text-inverse);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: var(--radius-full);
+            background: var(--primary-500);
+            cursor: pointer;
+            border: 3px solid var(--text-inverse);
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* Journal Section */
+        .journal-section {
+            margin-bottom: var(--space-8);
+        }
+        
+        .journal-prompt {
+            background: var(--warning-50);
+            border: 1px solid var(--warning-200);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            margin-bottom: var(--space-4);
+        }
+        
+        .journal-prompt-icon {
+            color: var(--warning-600);
+            margin-right: var(--space-2);
+        }
+        
+        .journal-prompt-text {
+            font-style: italic;
+            color: var(--warning-800);
+            margin-bottom: 0;
+        }
+        
+        .journal-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: var(--space-4);
+            border: 2px solid var(--border-primary);
+            border-radius: var(--radius-lg);
+            font-family: var(--font-family-primary);
+            font-size: var(--font-size-base);
+            line-height: var(--line-height-relaxed);
+            resize: vertical;
+            transition: border-color var(--transition-fast);
+        }
+        
+        .journal-textarea:focus {
+            outline: none;
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+        
+        /* Wellness Features */
+        .wellness-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: var(--space-4);
+            margin-bottom: var(--space-8);
+        }
+        
+        .wellness-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: var(--space-6);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-xl);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .wellness-item:hover {
+            border-color: var(--primary-300);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .wellness-icon {
+            font-size: var(--font-size-2xl);
+            color: var(--primary-500);
+            margin-bottom: var(--space-3);
+        }
+        
+        .wellness-title {
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            color: var(--text-primary);
+            text-align: center;
+            margin-bottom: var(--space-1);
+        }
+        
+        .wellness-subtitle {
+            font-size: var(--font-size-xs);
+            color: var(--text-tertiary);
+            text-align: center;
+        }
+        
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            backdrop-filter: var(--backdrop-blur-lg);
+            border-top: 1px solid var(--border-primary);
+            padding: var(--space-2) var(--space-4);
+            z-index: var(--z-fixed);
+        }
+        
+        .bottom-nav-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 768px;
+            margin: 0 auto;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: var(--space-2);
+            text-decoration: none;
+            color: var(--text-secondary);
+            transition: color var(--transition-fast);
+            min-width: 60px;
+        }
+        
+        .nav-item.active,
+        .nav-item:hover {
+            color: var(--primary-500);
+        }
+        
+        .nav-icon {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-1);
+        }
+        
+        .nav-label {
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-medium);
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: var(--backdrop-blur);
+            z-index: var(--z-modal-backdrop);
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-4);
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            padding: var(--space-6);
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-6);
+        }
+        
+        .modal-title {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            margin: 0;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: var(--font-size-xl);
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: var(--space-2);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+        }
+        
+        .modal-close:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+        
+        /* Breathing Exercise */
+        .breathing-container {
+            text-align: center;
+            padding: var(--space-8);
+        }
+        
+        .breathing-circle {
+            width: 200px;
+            height: 200px;
+            border: 3px solid var(--primary-300);
+            border-radius: var(--radius-full);
+            margin: 0 auto var(--space-6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-slow);
+        }
+        
+        .breathing-circle.inhale {
+            transform: scale(1.3);
+            border-color: var(--success-400);
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
+        }
+        
+        .breathing-circle.exhale {
+            transform: scale(0.8);
+            border-color: var(--primary-400);
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.2);
+        }
+        
+        .breathing-text {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-medium);
+            color: var(--text-primary);
+        }
+        
+        .breathing-instruction {
+            font-size: var(--font-size-lg);
+            color: var(--text-secondary);
+            margin-bottom: var(--space-6);
+        }
+        
+        /* Charts */
+        .chart-container {
+            position: relative;
+            margin-bottom: var(--space-6);
+        }
+        
+        .chart-canvas {
+            width: 100%;
+            height: 200px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-secondary);
+        }
+        
+        .chart-summary {
+            margin-top: var(--space-4);
+            padding: var(--space-4);
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+        
+        /* Toast notifications */
+        .toast {
+            position: fixed;
+            top: var(--space-4);
+            right: var(--space-4);
+            padding: var(--space-4) var(--space-6);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            z-index: var(--z-tooltip);
+            transform: translateX(100%);
+            transition: transform var(--transition-fast);
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast.success {
+            border-color: var(--success-300);
+            background: var(--success-50);
+            color: var(--success-800);
+        }
+        
+        .toast.warning {
+            border-color: var(--warning-300);
+            background: var(--warning-50);
+            color: var(--warning-800);
+        }
+        
+        .toast.error {
+            border-color: var(--error-300);
+            background: var(--error-50);
+            color: var(--error-800);
+        }
+        
+        /* Utility classes */
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .text-right { text-align: right; }
+        .mb-0 { margin-bottom: 0 !important; }
+        .mt-4 { margin-top: var(--space-4); }
+        .mt-6 { margin-top: var(--space-6); }
+        
+        /* Responsive Design */
+        @media (max-width: 640px) {
+            .container {
+                padding: var(--space-3);
+            }
+            
+            .mood-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .wellness-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header-title {
+                font-size: var(--font-size-2xl);
+            }
+            
+            .mood-radial {
+                width: 240px;
+                height: 240px;
+            }
+            
+            .mood-radial-item {
+                width: 50px;
+                height: 50px;
+                font-size: var(--font-size-lg);
+            }
+        }
+        
+        /* Loading states */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-primary);
+            border-radius: var(--radius-full);
+            border-top-color: var(--primary-500);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Mood-based background theming */
+        body.mood-amazing { background: linear-gradient(135deg, #fef3c7, #fbbf24); }
+        body.mood-good { background: linear-gradient(135deg, #dcfce7, #22c55e); }
+        body.mood-okay { background: linear-gradient(135deg, #e0f2fe, #0ea5e9); }
+        body.mood-difficult { background: linear-gradient(135deg, #fde68a, #f59e0b); }
+        body.mood-terrible { background: linear-gradient(135deg, #fee2e2, #ef4444); }
+        
+        /* ARIA and accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        [aria-busy="true"] {
+            cursor: progress;
+        }
+        
+        /* Focus indicators */
+        .focus-visible:focus {
+            outline: 2px solid var(--border-focus);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1 class="header-title">Relixify</h1>
+        <p class="header-subtitle">Your wellness-focused mood companion</p>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Mood Tracking Section -->
+        <section class="section" id="track-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">How are you feeling?</h2>
+                    <p class="card-subtitle">Choose your current mood and reflect on your day</p>
+                </div>
+                
+                <!-- Mood Selection Toggle -->
+                <div class="mood-toggle">
+                    <button type="button" class="active" data-view="grid" aria-pressed="true">
+                        <i class="fas fa-th"></i> Grid
+                    </button>
+                    <button type="button" data-view="list" aria-pressed="false">
+                        <i class="fas fa-list"></i> List
+                    </button>
+                    <button type="button" data-view="radial" aria-pressed="false">
+                        <i class="fas fa-circle-dot"></i> Radial
+                    </button>
+                </div>
+                
+                <!-- Mood Grid View -->
+                <div class="mood-grid active" id="mood-grid" role="radiogroup" aria-label="Select your mood">
+                    <div class="mood-item" data-mood="amazing" role="radio" tabindex="0" aria-checked="false">
+                        <div class="mood-emoji">😄</div>
+                        <div class="mood-label">Amazing</div>
+                        <div class="mood-description">Feeling fantastic and energized</div>
+                    </div>
+                    <div class="mood-item" data-mood="good" role="radio" tabindex="-1" aria-checked="false">
+                        <div class="mood-emoji">😊</div>
+                        <div class="mood-label">Good</div>
+                        <div class="mood-description">Happy and content</div>
+                    </div>
+                    <div class="mood-item" data-mood="okay" role="radio" tabindex="-1" aria-checked="false">
+                        <div class="mood-emoji">😐</div>
+                        <div class="mood-label">Okay</div>
+                        <div class="mood-description">Neutral, getting by</div>
+                    </div>
+                    <div class="mood-item" data-mood="difficult" role="radio" tabindex="-1" aria-checked="false">
+                        <div class="mood-emoji">😔</div>
+                        <div class="mood-label">Difficult</div>
+                        <div class="mood-description">Having a challenging time</div>
+                    </div>
+                    <div class="mood-item" data-mood="terrible" role="radio" tabindex="-1" aria-checked="false">
+                        <div class="mood-emoji">😢</div>
+                        <div class="mood-label">Terrible</div>
+                        <div class="mood-description">Really struggling today</div>
+                    </div>
+                </div>
+                
+                <!-- Mood List View -->
+                <div class="mood-list" id="mood-list" role="radiogroup" aria-label="Select your mood">
+                    <div class="mood-list-item" data-mood="amazing" role="radio" tabindex="0" aria-checked="false">
+                        <div class="mood-list-emoji">😄</div>
+                        <div class="mood-list-content">
+                            <div class="mood-list-label">Amazing</div>
+                            <div class="mood-list-description">Feeling fantastic and energized</div>
+                        </div>
+                    </div>
+                    <div class="mood-list-item" data-mood="good" role="radio" tabindex="-1" aria-checked="false">
+                        <div class="mood-list-emoji">😊</div>
+                        <div class="mood-list-content">
+                            <div class="mood-list-label">Good</div>
+                            <div class="mood-list-description">Happy and content</div>
+                        </div>
+                    </div>
+                    <div class="mood-list-item" data-mood="okay" role="radio" tabindex="-1" aria-checked="false">
+                        <div class="mood-list-emoji">😐</div>
+                        <div class="mood-list-content">
+                            <div class="mood-list-label">Okay</div>
+                            <div class="mood-list-description">Neutral, getting by</div>
+                        </div>
+                    </div>
+                    <div class="mood-list-item" data-mood="difficult" role="radio" tabindex="-1" aria-checked="false">
+                        <div class="mood-list-emoji">😔</div>
+                        <div class="mood-list-content">
+                            <div class="mood-list-label">Difficult</div>
+                            <div class="mood-list-description">Having a challenging time</div>
+                        </div>
+                    </div>
+                    <div class="mood-list-item" data-mood="terrible" role="radio" tabindex="-1" aria-checked="false">
+                        <div class="mood-list-emoji">😢</div>
+                        <div class="mood-list-content">
+                            <div class="mood-list-label">Terrible</div>
+                            <div class="mood-list-description">Really struggling today</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mood Radial View -->
+                <div class="mood-radial" id="mood-radial" role="radiogroup" aria-label="Select your mood">
+                    <div class="mood-radial-item" data-mood="amazing" role="radio" tabindex="0" aria-checked="false" style="top: 20px; left: 50%; transform: translateX(-50%);" aria-label="Amazing - Feeling fantastic and energized">😄</div>
+                    <div class="mood-radial-item" data-mood="good" role="radio" tabindex="-1" aria-checked="false" style="top: 60px; right: 40px;" aria-label="Good - Happy and content">😊</div>
+                    <div class="mood-radial-item" data-mood="okay" role="radio" tabindex="-1" aria-checked="false" style="top: 50%; right: 20px; transform: translateY(-50%);" aria-label="Okay - Neutral, getting by">😐</div>
+                    <div class="mood-radial-item" data-mood="difficult" role="radio" tabindex="-1" aria-checked="false" style="bottom: 60px; right: 40px;" aria-label="Difficult - Having a challenging time">😔</div>
+                    <div class="mood-radial-item" data-mood="terrible" role="radio" tabindex="-1" aria-checked="false" style="bottom: 20px; left: 50%; transform: translateX(-50%);" aria-label="Terrible - Really struggling today">😢</div>
+                    <div class="mood-radial-item" data-mood="terrible" role="radio" tabindex="-1" aria-checked="false" style="bottom: 60px; left: 40px;" aria-label="Terrible - Really struggling today">😰</div>
+                    <div class="mood-radial-item" data-mood="difficult" role="radio" tabindex="-1" aria-checked="false" style="top: 50%; left: 20px; transform: translateY(-50%);" aria-label="Difficult - Having a challenging time">😟</div>
+                    <div class="mood-radial-item" data-mood="good" role="radio" tabindex="-1" aria-checked="false" style="top: 60px; left: 40px;" aria-label="Good - Happy and content">🙂</div>
+                </div>
+                
+                <!-- Intensity Slider -->
+                <div class="intensity-slider">
+                    <div class="intensity-label">
+                        <span>Intensity Level</span>
+                        <span class="intensity-value" id="intensity-value">5</span>
+                    </div>
+                    <input type="range" class="slider" id="intensity-slider" min="1" max="10" value="5" aria-label="Mood intensity from 1 to 10">
+                </div>
+                
+                <!-- Journal Section -->
+                <div class="journal-section">
+                    <div class="journal-prompt" id="journal-prompt">
+                        <i class="fas fa-lightbulb journal-prompt-icon"></i>
+                        <p class="journal-prompt-text" id="prompt-text">What made you feel this way today?</p>
+                    </div>
+                    <textarea class="journal-textarea" id="journal-notes" placeholder="Write about your day, thoughts, or anything that comes to mind..." aria-label="Journal entry for today"></textarea>
+                </div>
+                
+                <button class="btn btn-primary" id="save-mood" style="width: 100%;">
+                    <i class="fas fa-heart"></i>
+                    Save My Mood
+                </button>
+            </div>
+        </section>
+        
+        <!-- Wellness Tools Section -->
+        <section class="section" id="wellness-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Wellness Tools</h2>
+                    <p class="card-subtitle">Take a moment for mindfulness and self-care</p>
+                </div>
+                
+                <div class="wellness-grid">
+                    <button class="wellness-item" onclick="openBreathingExercise()" aria-label="Start guided breathing exercise">
+                        <i class="fas fa-wind wellness-icon"></i>
+                        <div class="wellness-title">Guided Breathing</div>
+                        <div class="wellness-subtitle">4-7-8 technique</div>
+                    </button>
+                    
+                    <button class="wellness-item" onclick="openMeditation()" aria-label="Access meditation packs">
+                        <i class="fas fa-leaf wellness-icon"></i>
+                        <div class="wellness-title">Meditation</div>
+                        <div class="wellness-subtitle">5-20 min sessions</div>
+                    </button>
+                    
+                    <button class="wellness-item" onclick="openReflection()" aria-label="Daily reflection prompts">
+                        <i class="fas fa-journal-whills wellness-icon"></i>
+                        <div class="wellness-title">Daily Reflection</div>
+                        <div class="wellness-subtitle">Guided prompts</div>
+                    </button>
+                    
+                    <button class="wellness-item" onclick="openResources()" aria-label="Mental health resources">
+                        <i class="fas fa-hands-helping wellness-icon"></i>
+                        <div class="wellness-title">Support</div>
+                        <div class="wellness-subtitle">Helpful resources</div>
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Analytics Section -->
+        <section class="section hidden" id="analytics-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Your Mood Journey</h2>
+                    <p class="card-subtitle">Insights into your emotional wellbeing</p>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas class="chart-canvas" id="weekly-chart" aria-label="Weekly mood chart"></canvas>
+                    <div class="chart-summary" id="chart-summary" aria-live="polite">
+                        Your weekly mood summary will appear here after you log a few entries.
+                    </div>
+                </div>
+                
+                <button class="btn btn-secondary" onclick="generateSummary()">
+                    <i class="fas fa-chart-line"></i>
+                    Generate Summary
+                </button>
+            </div>
+        </section>
+        
+        <!-- History Section -->
+        <section class="section hidden" id="history-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Mood History</h2>
+                    <p class="card-subtitle">Review your past entries and growth</p>
+                </div>
+                
+                <div id="mood-history">
+                    <p class="text-center" style="color: var(--text-secondary); padding: var(--space-8);">
+                        <i class="fas fa-heart" style="font-size: var(--font-size-3xl); color: var(--primary-300); margin-bottom: var(--space-4); display: block;"></i>
+                        Start tracking your mood to see your history here
+                    </p>
+                </div>
+                
+                <div class="mt-6">
+                    <button class="btn btn-secondary" onclick="exportData()">
+                        <i class="fas fa-download"></i>
+                        Export Data
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Settings Section -->
+        <section class="section hidden" id="settings-section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Settings</h2>
+                    <p class="card-subtitle">Customize your wellness experience</p>
+                </div>
+                
+                <div style="margin-bottom: var(--space-6);">
+                    <h3>Data Management</h3>
+                    <button class="btn btn-secondary" onclick="exportData()" style="width: 100%; margin-bottom: var(--space-3);">
+                        <i class="fas fa-download"></i>
+                        Export Mood Data
+                    </button>
+                    <button class="btn" onclick="confirmDataPurge()" style="width: 100%; background: var(--error-500); color: white;">
+                        <i class="fas fa-trash"></i>
+                        Clear All Data
+                    </button>
+                </div>
+                
+                <div>
+                    <h3>Accessibility</h3>
+                    <label style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4);">
+                        <input type="checkbox" id="reduced-motion" style="transform: scale(1.2);">
+                        <span>Enable reduced motion</span>
+                    </label>
+                    <button class="btn btn-secondary" onclick="generateAccessibilityReport()">
+                        <i class="fas fa-universal-access"></i>
+                        Accessibility Report
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+        <div class="bottom-nav-content">
+            <a href="#" class="nav-item active" data-section="track" aria-current="page">
+                <i class="fas fa-heart nav-icon"></i>
+                <span class="nav-label">Track</span>
+            </a>
+            <a href="#" class="nav-item" data-section="wellness">
+                <i class="fas fa-leaf nav-icon"></i>
+                <span class="nav-label">Wellness</span>
+            </a>
+            <a href="#" class="nav-item" data-section="analytics">
+                <i class="fas fa-chart-bar nav-icon"></i>
+                <span class="nav-label">Insights</span>
+            </a>
+            <a href="#" class="nav-item" data-section="history">
+                <i class="fas fa-history nav-icon"></i>
+                <span class="nav-label">History</span>
+            </a>
+            <a href="#" class="nav-item" data-section="settings">
+                <i class="fas fa-cog nav-icon"></i>
+                <span class="nav-label">Settings</span>
+            </a>
+        </div>
+    </nav>
+    
+    <!-- Breathing Exercise Modal -->
+    <div class="modal" id="breathing-modal" aria-labelledby="breathing-title" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="breathing-title">Guided Breathing</h2>
+                <button class="modal-close" onclick="closeBreathingExercise()" aria-label="Close breathing exercise">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="breathing-container">
+                <p class="breathing-instruction" id="breathing-instruction">Get comfortable and follow the circle</p>
+                <div class="breathing-circle" id="breathing-circle">
+                    <span class="breathing-text" id="breathing-text">Breathe</span>
+                </div>
+                <button class="btn btn-primary" id="breathing-start" onclick="startBreathing()">
+                    <i class="fas fa-play"></i>
+                    Start Exercise
+                </button>
+                <button class="btn btn-secondary" id="breathing-stop" onclick="stopBreathing()" style="display: none;">
+                    <i class="fas fa-stop"></i>
+                    Stop Exercise
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Meditation Modal -->
+    <div class="modal" id="meditation-modal" aria-labelledby="meditation-title" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="meditation-title">Meditation Packs</h2>
+                <button class="modal-close" onclick="closeMeditation()" aria-label="Close meditation modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div style="padding: var(--space-4);">
+                <div class="wellness-grid">
+                    <div class="wellness-item">
+                        <i class="fas fa-seedling wellness-icon"></i>
+                        <div class="wellness-title">Mindfulness (5min)</div>
+                        <div class="wellness-subtitle">Beginner friendly</div>
+                    </div>
+                    <div class="wellness-item">
+                        <i class="fas fa-mountain wellness-icon"></i>
+                        <div class="wellness-title">Focus (10min)</div>
+                        <div class="wellness-subtitle">Concentration practice</div>
+                    </div>
+                    <div class="wellness-item">
+                        <i class="fas fa-moon wellness-icon"></i>
+                        <div class="wellness-title">Sleep (15min)</div>
+                        <div class="wellness-subtitle">Evening relaxation</div>
+                    </div>
+                    <div class="wellness-item">
+                        <i class="fas fa-sun wellness-icon"></i>
+                        <div class="wellness-title">Energy (20min)</div>
+                        <div class="wellness-subtitle">Morning motivation</div>
+                    </div>
+                </div>
+                <p style="text-align: center; color: var(--text-secondary); margin-top: var(--space-6);">
+                    <i class="fas fa-info-circle"></i>
+                    Meditation content coming soon! For now, take a few deep breaths and enjoy the moment.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Reflection Modal -->
+    <div class="modal" id="reflection-modal" aria-labelledby="reflection-title" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="reflection-title">Daily Reflection</h2>
+                <button class="modal-close" onclick="closeReflection()" aria-label="Close reflection modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div style="padding: var(--space-4);">
+                <div class="journal-prompt">
+                    <i class="fas fa-star journal-prompt-icon"></i>
+                    <p class="journal-prompt-text" id="reflection-prompt">What are three things you're grateful for today?</p>
+                </div>
+                <textarea class="journal-textarea" id="reflection-notes" placeholder="Take a moment to reflect..." aria-label="Daily reflection"></textarea>
+                <button class="btn btn-primary" onclick="saveReflection()" style="width: 100%; margin-top: var(--space-4);">
+                    <i class="fas fa-save"></i>
+                    Save Reflection
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Resources Modal -->
+    <div class="modal" id="resources-modal" aria-labelledby="resources-title" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="resources-title">Support Resources</h2>
+                <button class="modal-close" onclick="closeResources()" aria-label="Close resources modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div style="padding: var(--space-4);">
+                <div style="margin-bottom: var(--space-6);">
+                    <h3 style="color: var(--error-600); margin-bottom: var(--space-4);">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Crisis Support
+                    </h3>
+                    <div style="background: var(--error-50); border: 1px solid var(--error-200); border-radius: var(--radius-lg); padding: var(--space-4); margin-bottom: var(--space-4);">
+                        <p style="margin-bottom: var(--space-2);"><strong>National Suicide Prevention Lifeline:</strong></p>
+                        <p style="font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); color: var(--error-700);">988</p>
+                        <p style="font-size: var(--font-size-sm); margin-bottom: 0;">24/7 crisis counseling and suicide prevention</p>
+                    </div>
+                    <div style="background: var(--error-50); border: 1px solid var(--error-200); border-radius: var(--radius-lg); padding: var(--space-4);">
+                        <p style="margin-bottom: var(--space-2);"><strong>Crisis Text Line:</strong></p>
+                        <p style="font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); color: var(--error-700);">Text HOME to 741741</p>
+                        <p style="font-size: var(--font-size-sm); margin-bottom: 0;">Free, 24/7 crisis support via text</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="margin-bottom: var(--space-4);">
+                        <i class="fas fa-heart"></i>
+                        Mental Health Resources
+                    </h3>
+                    <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+                        <a href="https://www.nami.org" target="_blank" rel="noopener" class="wellness-item" style="flex-direction: row; text-align: left;">
+                            <i class="fas fa-external-link-alt wellness-icon" style="margin-right: var(--space-3); margin-bottom: 0;"></i>
+                            <div>
+                                <div class="wellness-title">NAMI</div>
+                                <div class="wellness-subtitle">National Alliance on Mental Illness</div>
+                            </div>
+                        </a>
+                        <a href="https://www.mhanational.org" target="_blank" rel="noopener" class="wellness-item" style="flex-direction: row; text-align: left;">
+                            <i class="fas fa-external-link-alt wellness-icon" style="margin-right: var(--space-3); margin-bottom: 0;"></i>
+                            <div>
+                                <div class="wellness-title">Mental Health America</div>
+                                <div class="wellness-subtitle">Education and advocacy</div>
+                            </div>
+                        </a>
+                        <a href="https://www.samhsa.gov" target="_blank" rel="noopener" class="wellness-item" style="flex-direction: row; text-align: left;">
+                            <i class="fas fa-external-link-alt wellness-icon" style="margin-right: var(--space-3); margin-bottom: 0;"></i>
+                            <div>
+                                <div class="wellness-title">SAMHSA</div>
+                                <div class="wellness-subtitle">Treatment locator and support</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+    
+    <script>
+        // Main Application Class
+        class WellnessMoodTracker {
+            constructor() {
+                this.moodData = JSON.parse(localStorage.getItem('moodData')) || [];
+                this.reflectionData = JSON.parse(localStorage.getItem('reflectionData')) || [];
+                this.currentMood = null;
+                this.currentIntensity = 5;
+                this.currentView = 'grid';
+                this.breathingInterval = null;
+                this.breathingPhase = 'ready';
+                
+                this.journalPrompts = [
+                    "What made you feel this way today?",
+                    "What are you most grateful for right now?",
+                    "What would make tomorrow better?",
+                    "What emotions are you experiencing?",
+                    "What support do you need today?",
+                    "What brought you joy today?",
+                    "What challenged you today?",
+                    "How did you take care of yourself?",
+                    "What did you learn about yourself?",
+                    "What are you looking forward to?"
+                ];
+                
+                this.reflectionPrompts = [
+                    "What are three things you're grateful for today?",
+                    "How did you grow as a person today?",
+                    "What moment today made you smile?",
+                    "What would you tell your past self about today?",
+                    "How did you show kindness today?",
+                    "What did you do well today?",
+                    "What lesson did today teach you?",
+                    "How did you practice self-care?",
+                    "What are you proud of today?",
+                    "What positive energy will you carry into tomorrow?"
+                ];
+                
+                this.init();
+            }
+            
+            init() {
+                this.setupEventListeners();
+                this.updateIntensityValue();
+                this.displayRandomPrompt();
+                this.renderMoodHistory();
+                this.updateCharts();
+                this.applyReducedMotion();
+                
+                // Set ARIA states for mood selectors
+                this.updateMoodSelector();
+                
+                // Initialize with track section active
+                this.showSection('track');
+            }
+            
+            setupEventListeners() {
+                // Mood view toggle
+                document.querySelectorAll('.mood-toggle button').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        this.switchMoodView(e.target.dataset.view);
+                    });
+                });
+                
+                // Mood selection
+                document.addEventListener('click', (e) => {
+                    if (e.target.closest('.mood-item, .mood-list-item, .mood-radial-item')) {
+                        const moodElement = e.target.closest('.mood-item, .mood-list-item, .mood-radial-item');
+                        this.selectMood(moodElement.dataset.mood, moodElement);
+                    }
+                });
+                
+                // Keyboard navigation for mood selection
+                document.addEventListener('keydown', (e) => {
+                    if (e.target.matches('.mood-item, .mood-list-item, .mood-radial-item')) {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            this.selectMood(e.target.dataset.mood, e.target);
+                        } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                            e.preventDefault();
+                            this.focusNextMoodItem(e.target);
+                        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                            e.preventDefault();
+                            this.focusPreviousMoodItem(e.target);
+                        }
+                    }
+                });
+                
+                // Intensity slider
+                const intensitySlider = document.getElementById('intensity-slider');
+                intensitySlider.addEventListener('input', (e) => {
+                    this.currentIntensity = parseInt(e.target.value);
+                    this.updateIntensityValue();
+                });
+                
+                // Save mood button
+                document.getElementById('save-mood').addEventListener('click', () => {
+                    this.saveMood();
+                });
+                
+                // Bottom navigation
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const section = e.currentTarget.dataset.section;
+                        this.showSection(section);
+                        this.updateActiveNavItem(e.currentTarget);
+                    });
+                });
+                
+                // Reduced motion setting
+                const reducedMotionCheckbox = document.getElementById('reduced-motion');
+                reducedMotionCheckbox.checked = localStorage.getItem('reducedMotion') === 'true';
+                reducedMotionCheckbox.addEventListener('change', (e) => {
+                    localStorage.setItem('reducedMotion', e.target.checked);
+                    this.applyReducedMotion();
+                });
+            }
+            
+            switchMoodView(view) {
+                // Update toggle buttons
+                document.querySelectorAll('.mood-toggle button').forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-pressed', 'false');
+                });
+                document.querySelector(`[data-view="${view}"]`).classList.add('active');
+                document.querySelector(`[data-view="${view}"]`).setAttribute('aria-pressed', 'true');
+                
+                // Hide all views
+                document.querySelectorAll('.mood-grid, .mood-list, .mood-radial').forEach(element => {
+                    element.classList.remove('active');
+                });
+                
+                // Show selected view
+                document.getElementById(`mood-${view}`).classList.add('active');
+                
+                this.currentView = view;
+                this.updateMoodSelector();
+            }
+            
+            selectMood(mood, element) {
+                this.currentMood = mood;
+                
+                // Update all mood selectors across views
+                document.querySelectorAll('.mood-item, .mood-list-item, .mood-radial-item').forEach(item => {
+                    item.classList.remove('selected');
+                    item.setAttribute('aria-checked', 'false');
+                    item.setAttribute('tabindex', '-1');
+                });
+                
+                // Select all items with the same mood
+                document.querySelectorAll(`[data-mood="${mood}"]`).forEach(item => {
+                    item.classList.add('selected');
+                    item.setAttribute('aria-checked', 'true');
+                });
+                
+                // Set focus and tabindex for current view
+                element.setAttribute('tabindex', '0');
+                element.focus();
+                
+                // Update background theme
+                this.updateBackgroundTheme(mood);
+                
+                // Update journal prompt
+                this.displayRandomPrompt();
+                
+                this.announceToScreenReader(`Selected mood: ${mood}`);
+            }
+            
+            updateMoodSelector() {
+                const activeView = document.querySelector(`.mood-${this.currentView}.active, #mood-${this.currentView}.active`);
+                if (activeView) {
+                    const firstItem = activeView.querySelector('.mood-item, .mood-list-item, .mood-radial-item');
+                    if (firstItem) {
+                        firstItem.setAttribute('tabindex', '0');
+                    }
+                }
+            }
+            
+            focusNextMoodItem(currentItem) {
+                const container = currentItem.closest('.mood-grid, .mood-list, .mood-radial');
+                const items = container.querySelectorAll('.mood-item, .mood-list-item, .mood-radial-item');
+                const currentIndex = Array.from(items).indexOf(currentItem);
+                const nextIndex = (currentIndex + 1) % items.length;
+                
+                currentItem.setAttribute('tabindex', '-1');
+                items[nextIndex].setAttribute('tabindex', '0');
+                items[nextIndex].focus();
+            }
+            
+            focusPreviousMoodItem(currentItem) {
+                const container = currentItem.closest('.mood-grid, .mood-list, .mood-radial');
+                const items = container.querySelectorAll('.mood-item, .mood-list-item, .mood-radial-item');
+                const currentIndex = Array.from(items).indexOf(currentItem);
+                const prevIndex = currentIndex === 0 ? items.length - 1 : currentIndex - 1;
+                
+                currentItem.setAttribute('tabindex', '-1');
+                items[prevIndex].setAttribute('tabindex', '0');
+                items[prevIndex].focus();
+            }
+            
+            updateIntensityValue() {
+                document.getElementById('intensity-value').textContent = this.currentIntensity;
+            }
+            
+            updateBackgroundTheme(mood) {
+                document.body.className = `mood-${mood}`;
+            }
+            
+            displayRandomPrompt() {
+                const promptElement = document.getElementById('prompt-text');
+                const randomPrompt = this.journalPrompts[Math.floor(Math.random() * this.journalPrompts.length)];
+                promptElement.textContent = randomPrompt;
+            }
+            
+            saveMood() {
+                if (!this.currentMood) {
+                    this.showToast('Please select a mood first', 'warning');
+                    return;
+                }
+                
+                const notes = document.getElementById('journal-notes').value.trim();
+                const now = new Date();
+                
+                const moodEntry = {
+                    id: Date.now(),
+                    date: now.toISOString().split('T')[0],
+                    time: now.toTimeString().split(' ')[0].slice(0, 5),
+                    mood: this.currentMood,
+                    intensity: this.currentIntensity,
+                    notes: notes,
+                    timestamp: now.toISOString()
+                };
+                
+                this.moodData.unshift(moodEntry);
+                localStorage.setItem('moodData', JSON.stringify(this.moodData));
+                
+                this.showToast('Mood saved successfully! 💫', 'success');
+                
+                // Clear form
+                document.getElementById('journal-notes').value = '';
+                this.currentMood = null;
+                this.currentIntensity = 5;
+                document.getElementById('intensity-slider').value = 5;
+                this.updateIntensityValue();
+                
+                // Reset mood selection
+                document.querySelectorAll('.mood-item, .mood-list-item, .mood-radial-item').forEach(item => {
+                    item.classList.remove('selected');
+                    item.setAttribute('aria-checked', 'false');
+                });
+                
+                // Reset background
+                document.body.className = '';
+                
+                // Update displays
+                this.renderMoodHistory();
+                this.updateCharts();
+                
+                this.announceToScreenReader('Mood entry saved successfully');
+            }
+            
+            showSection(sectionName) {
+                // Hide all sections
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // Show selected section
+                document.getElementById(`${sectionName}-section`).classList.remove('hidden');
+                
+                // Update page title for screen readers
+                const titles = {
+                    track: 'Track Your Mood',
+                    wellness: 'Wellness Tools',
+                    analytics: 'Mood Insights',
+                    history: 'Mood History',
+                    settings: 'Settings'
+                };
+                
+                this.announceToScreenReader(`Viewing ${titles[sectionName]}`);
+            }
+            
+            updateActiveNavItem(activeItem) {
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                    item.removeAttribute('aria-current');
+                });
+                activeItem.classList.add('active');
+                activeItem.setAttribute('aria-current', 'page');
+            }
+            
+            renderMoodHistory() {
+                const historyContainer = document.getElementById('mood-history');
+                
+                if (this.moodData.length === 0) {
+                    historyContainer.innerHTML = `
+                        <p class="text-center" style="color: var(--text-secondary); padding: var(--space-8);">
+                            <i class="fas fa-heart" style="font-size: var(--font-size-3xl); color: var(--primary-300); margin-bottom: var(--space-4); display: block;"></i>
+                            Start tracking your mood to see your history here
+                        </p>
+                    `;
+                    return;
+                }
+                
+                const historyHTML = this.moodData.slice(0, 10).map(entry => {
+                    const moodEmojis = {
+                        amazing: '😄',
+                        good: '😊',
+                        okay: '😐',
+                        difficult: '😔',
+                        terrible: '😢'
+                    };
+                    
+                    return `
+                        <div class="card" style="margin-bottom: var(--space-4);">
+                            <div style="display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-3);">
+                                <div style="font-size: var(--font-size-2xl);">${moodEmojis[entry.mood]}</div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: var(--font-weight-semibold); text-transform: capitalize; margin-bottom: var(--space-1);">
+                                        ${entry.mood} (${entry.intensity}/10)
+                                    </div>
+                                    <div style="font-size: var(--font-size-sm); color: var(--text-secondary);">
+                                        ${entry.date} at ${entry.time}
+                                    </div>
+                                </div>
+                            </div>
+                            ${entry.notes ? `<p style="color: var(--text-secondary); margin: 0; font-style: italic;">"${entry.notes}"</p>` : ''}
+                        </div>
+                    `;
+                }).join('');
+                
+                historyContainer.innerHTML = historyHTML;
+            }
+            
+            updateCharts() {
+                if (this.moodData.length === 0) return;
+                
+                // Simple chart summary for now
+                const summaryElement = document.getElementById('chart-summary');
+                const recentEntries = this.moodData.slice(0, 7);
+                const avgIntensity = recentEntries.reduce((sum, entry) => sum + entry.intensity, 0) / recentEntries.length;
+                const mostCommonMood = this.getMostCommonMood(recentEntries);
+                
+                summaryElement.textContent = `In your last ${recentEntries.length} entries, your average intensity was ${avgIntensity.toFixed(1)}/10, and your most common mood was "${mostCommonMood}".`;
+            }
+            
+            getMostCommonMood(entries) {
+                const moodCounts = {};
+                entries.forEach(entry => {
+                    moodCounts[entry.mood] = (moodCounts[entry.mood] || 0) + 1;
+                });
+                
+                return Object.keys(moodCounts).reduce((a, b) => 
+                    moodCounts[a] > moodCounts[b] ? a : b
+                );
+            }
+            
+            showToast(message, type = 'info') {
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.textContent = message;
+                
+                document.body.appendChild(toast);
+                
+                // Trigger animation
+                setTimeout(() => toast.classList.add('show'), 100);
+                
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    setTimeout(() => document.body.removeChild(toast), 300);
+                }, 3000);
+            }
+            
+            announceToScreenReader(message) {
+                const announcement = document.createElement('div');
+                announcement.setAttribute('aria-live', 'polite');
+                announcement.setAttribute('aria-atomic', 'true');
+                announcement.className = 'sr-only';
+                announcement.textContent = message;
+                
+                document.body.appendChild(announcement);
+                
+                setTimeout(() => {
+                    document.body.removeChild(announcement);
+                }, 1000);
+            }
+            
+            applyReducedMotion() {
+                const reducedMotion = localStorage.getItem('reducedMotion') === 'true' || 
+                                     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                
+                if (reducedMotion) {
+                    document.documentElement.style.setProperty('--transition-fast', '0ms');
+                    document.documentElement.style.setProperty('--transition-normal', '0ms');
+                    document.documentElement.style.setProperty('--transition-slow', '0ms');
+                } else {
+                    document.documentElement.style.removeProperty('--transition-fast');
+                    document.documentElement.style.removeProperty('--transition-normal');
+                    document.documentElement.style.removeProperty('--transition-slow');
+                }
+            }
+        }
+        
+        // Wellness Features
+        function openBreathingExercise() {
+            document.getElementById('breathing-modal').classList.add('active');
+            document.getElementById('breathing-modal').setAttribute('aria-hidden', 'false');
+            document.getElementById('breathing-start').focus();
+        }
+        
+        function closeBreathingExercise() {
+            document.getElementById('breathing-modal').classList.remove('active');
+            document.getElementById('breathing-modal').setAttribute('aria-hidden', 'true');
+            stopBreathing();
+        }
+        
+        function startBreathing() {
+            const circle = document.getElementById('breathing-circle');
+            const text = document.getElementById('breathing-text');
+            const instruction = document.getElementById('breathing-instruction');
+            const startBtn = document.getElementById('breathing-start');
+            const stopBtn = document.getElementById('breathing-stop');
+            
+            startBtn.style.display = 'none';
+            stopBtn.style.display = 'inline-flex';
+            
+            let phase = 0; // 0: inhale, 1: hold, 2: exhale, 3: hold
+            const phases = [
+                { duration: 4000, className: 'inhale', text: 'Inhale', instruction: 'Breathe in slowly for 4 seconds' },
+                { duration: 7000, className: '', text: 'Hold', instruction: 'Hold your breath for 7 seconds' },
+                { duration: 8000, className: 'exhale', text: 'Exhale', instruction: 'Breathe out slowly for 8 seconds' },
+                { duration: 1000, className: '', text: 'Rest', instruction: 'Brief pause before next cycle' }
+            ];
+            
+            function nextPhase() {
+                if (!app.breathingInterval) return;
+                
+                const currentPhase = phases[phase];
+                circle.className = `breathing-circle ${currentPhase.className}`;
+                text.textContent = currentPhase.text;
+                instruction.textContent = currentPhase.instruction;
+                
+                app.announceToScreenReader(currentPhase.instruction);
+                
+                phase = (phase + 1) % phases.length;
+                
+                app.breathingInterval = setTimeout(nextPhase, currentPhase.duration);
+            }
+            
+            nextPhase();
+        }
+        
+        function stopBreathing() {
+            if (app.breathingInterval) {
+                clearTimeout(app.breathingInterval);
+                app.breathingInterval = null;
+            }
+            
+            const circle = document.getElementById('breathing-circle');
+            const text = document.getElementById('breathing-text');
+            const instruction = document.getElementById('breathing-instruction');
+            const startBtn = document.getElementById('breathing-start');
+            const stopBtn = document.getElementById('breathing-stop');
+            
+            circle.className = 'breathing-circle';
+            text.textContent = 'Breathe';
+            instruction.textContent = 'Get comfortable and follow the circle';
+            
+            startBtn.style.display = 'inline-flex';
+            stopBtn.style.display = 'none';
+        }
+        
+        function openMeditation() {
+            document.getElementById('meditation-modal').classList.add('active');
+            document.getElementById('meditation-modal').setAttribute('aria-hidden', 'false');
+        }
+        
+        function closeMeditation() {
+            document.getElementById('meditation-modal').classList.remove('active');
+            document.getElementById('meditation-modal').setAttribute('aria-hidden', 'true');
+        }
+        
+        function openReflection() {
+            const modal = document.getElementById('reflection-modal');
+            const promptElement = document.getElementById('reflection-prompt');
+            
+            // Set random reflection prompt
+            const randomPrompt = app.reflectionPrompts[Math.floor(Math.random() * app.reflectionPrompts.length)];
+            promptElement.textContent = randomPrompt;
+            
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.getElementById('reflection-notes').focus();
+        }
+        
+        function closeReflection() {
+            document.getElementById('reflection-modal').classList.remove('active');
+            document.getElementById('reflection-modal').setAttribute('aria-hidden', 'true');
+        }
+        
+        function saveReflection() {
+            const notes = document.getElementById('reflection-notes').value.trim();
+            if (!notes) {
+                app.showToast('Please write your reflection first', 'warning');
+                return;
+            }
+            
+            const reflection = {
+                id: Date.now(),
+                date: new Date().toISOString().split('T')[0],
+                notes: notes,
+                prompt: document.getElementById('reflection-prompt').textContent
+            };
+            
+            app.reflectionData.unshift(reflection);
+            localStorage.setItem('reflectionData', JSON.stringify(app.reflectionData));
+            
+            app.showToast('Reflection saved! 🌟', 'success');
+            document.getElementById('reflection-notes').value = '';
+            closeReflection();
+        }
+        
+        function openResources() {
+            document.getElementById('resources-modal').classList.add('active');
+            document.getElementById('resources-modal').setAttribute('aria-hidden', 'false');
+        }
+        
+        function closeResources() {
+            document.getElementById('resources-modal').classList.remove('active');
+            document.getElementById('resources-modal').setAttribute('aria-hidden', 'true');
+        }
+        
+        function generateSummary() {
+            if (app.moodData.length === 0) {
+                app.showToast('No mood data available for summary', 'warning');
+                return;
+            }
+            
+            const summary = document.getElementById('chart-summary');
+            const recentEntries = app.moodData.slice(0, 30);
+            const avgIntensity = recentEntries.reduce((sum, entry) => sum + entry.intensity, 0) / recentEntries.length;
+            const moodDistribution = {};
+            
+            recentEntries.forEach(entry => {
+                moodDistribution[entry.mood] = (moodDistribution[entry.mood] || 0) + 1;
+            });
+            
+            const mostCommon = Object.keys(moodDistribution).reduce((a, b) => 
+                moodDistribution[a] > moodDistribution[b] ? a : b
+            );
+            
+            summary.innerHTML = `
+                <strong>Your Mood Summary (Last 30 entries):</strong><br>
+                Total entries: ${recentEntries.length}<br>
+                Average intensity: ${avgIntensity.toFixed(1)}/10<br>
+                Most common mood: ${mostCommon} (${moodDistribution[mostCommon]} times)<br>
+                <small>Keep tracking to see your emotional patterns and growth over time.</small>
+            `;
+            
+            app.announceToScreenReader('Mood summary generated');
+        }
+        
+        function exportData() {
+            if (app.moodData.length === 0) {
+                app.showToast('No data to export', 'warning');
+                return;
+            }
+            
+            // Sanitize CSV data to prevent formula injection
+            const sanitizeCSVField = (field) => {
+                const str = String(field || '');
+                // If field starts with =, +, -, @, prepend with single quote to prevent formula execution
+                if (str.match(/^[=+\-@]/)) {
+                    return `"'${str.replace(/"/g, '""')}"`;
+                }
+                return `"${str.replace(/"/g, '""')}"`;
+            };
+            
+            const headers = ['Date', 'Time', 'Mood', 'Intensity', 'Notes'];
+            const csvContent = [
+                headers.join(','),
+                ...app.moodData.map(entry => [
+                    sanitizeCSVField(entry.date),
+                    sanitizeCSVField(entry.time),
+                    sanitizeCSVField(entry.mood),
+                    sanitizeCSVField(entry.intensity),
+                    sanitizeCSVField(entry.notes)
+                ].join(','))
+            ].join('\n');
+            
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `relixify-mood-data-${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            app.showToast(`Exported ${app.moodData.length} mood entries`, 'success');
+        }
+        
+        function confirmDataPurge() {
+            if (confirm('Are you sure you want to delete all your mood data? This action cannot be undone.')) {
+                app.moodData = [];
+                app.reflectionData = [];
+                localStorage.removeItem('moodData');
+                localStorage.removeItem('reflectionData');
+                
+                app.renderMoodHistory();
+                app.updateCharts();
+                
+                app.showToast('All data has been cleared', 'success');
+            }
+        }
+        
+        function generateAccessibilityReport() {
+            const report = `
+                Accessibility Features Active:
+                ✓ Screen reader support with ARIA labels
+                ✓ Keyboard navigation for all controls
+                ✓ High contrast color scheme
+                ✓ Reduced motion: ${localStorage.getItem('reducedMotion') === 'true' ? 'Enabled' : 'Disabled'}
+                ✓ Focus indicators for all interactive elements
+                ✓ Alternative text for charts and visuals
+                ✓ Semantic HTML structure
+            `;
+            
+            app.showToast('Accessibility report generated', 'success');
+            app.announceToScreenReader(report);
+        }
+        
+        // Initialize app
+        let app;
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            app = new WellnessMoodTracker();
+        });
+        
+        // Service Worker for offline support
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('data:application/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZXZlbnQgPT4ge1xuICBjb25zb2xlLmxvZygnU2VydmljZSBXb3JrZXIgaW5zdGFsbGVkJyk7XG59KTtcblxuc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGV2ZW50ID0+IHtcbiAgY29uc29sZS5sb2coJ1NlcnZpY2UgV29ya2VyIGFjdGl2YXRlZCcpO1xufSk7')
+                .then(registration => {
+                    console.log('ServiceWorker registration successful');
+                })
+                .catch(error => {
+                    console.log('ServiceWorker registration failed');
+                });
+            });
+        }
+    </script>
+</body>
+</html>

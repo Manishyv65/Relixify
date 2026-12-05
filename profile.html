@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Relixify</title>
+    <meta name="description" content="Manage your Relixify profile and wellness journey">
+    
+    <!-- PWA manifest and service worker support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Relixify Profile">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --border-color: #475569;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .control-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .control-btn:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: var(--bg-secondary);
+            min-width: 200px;
+            box-shadow: var(--shadow-lg);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .dropdown-content.show {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('/placeholder.svg?height=400&width=1200') center/cover;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .profile-header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            margin: 0 auto 1rem;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .avatar-upload {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: var(--primary-color);
+            border: 2px solid white;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .welcome-message {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .profile-completion {
+            margin-top: 1rem;
+        }
+
+        .completion-bar {
+            background: rgba(255, 255, 255, 0.2);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .completion-fill {
+            background: var(--success-color);
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .profile-section {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-input:disabled {
+            background: var(--bg-tertiary);
+            cursor: not-allowed;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5856eb;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-secondary);
+        }
+
+        .wellness-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-card {
+            background: var(--bg-primary);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .achievements {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .achievement-badge {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .edit-mode .form-input:not(:disabled) {
+            border-color: var(--accent-color);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: var(--success-color);
+        }
+
+        .notification.info {
+            background: var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .profile-content {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .header {
+                padding: 1rem;
+            }
+
+            .wellness-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <button class="control-btn" onclick="goBack()" aria-label="Go back">
+                <span>←</span>
+            </button>
+            <a href="index.html" class="logo">
+                <span>🧠</span>
+                Relixify
+            </a>
+        </div>
+        
+        <div class="header-right">
+            <button class="control-btn" onclick="toggleTheme()" aria-label="Toggle theme" id="themeBtn">
+                <span id="themeIcon">🌙</span>
+            </button>
+            <div class="dropdown">
+                <button class="control-btn" onclick="toggleProfileDropdown()" aria-label="Profile menu">
+                    <span id="profileIcon">👤</span>
+                </button>
+                <div class="dropdown-content" id="profileDropdown">
+                    <a href="#" class="dropdown-item" onclick="toggleEditMode()">
+                        <span>✏️</span> Edit Profile
+                    </a>
+                    <a href="#" class="dropdown-item" onclick="showSettings()">
+                        <span>⚙️</span> Settings
+                    </a>
+                    <a href="login-signup.html" class="dropdown-item" onclick="logout()">
+                        <span>🚪</span> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="profile-header">
+            <div class="profile-header-content">
+                <div class="profile-avatar" onclick="uploadAvatar()">
+                    <span id="avatarDisplay">👤</span>
+                    <div class="avatar-upload">
+                        <span>📷</span>
+                    </div>
+                </div>
+                <div class="welcome-message">
+                    Hi, <span id="userName">Guest</span>! Great to see you today.
+                </div>
+                <div class="profile-completion">
+                    <div>Profile <span id="completionPercent">20</span>% complete</div>
+                    <div class="completion-bar">
+                        <div class="completion-fill" id="completionBar" style="width: 20%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-section">
+                <h2 class="section-title">
+                    <span>👤</span>
+                    Basic Information
+                </h2>
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="fullName" placeholder="Enter your full name" disabled>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="email" placeholder="your@email.com" disabled>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-input" id="username" placeholder="Choose a username" disabled>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date" class="form-input" id="dob" disabled>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Gender</label>
+                    <select class="form-input" id="gender" disabled>
+                        <option value="">Select gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                        <option value="prefer-not-to-say">Prefer not to say</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h2 class="section-title">
+                    <span>💭</span>
+                    Personal Information
+                </h2>
+                <div class="form-group">
+                    <label class="form-label">About Me</label>
+                    <textarea class="form-input" id="bio" rows="4" placeholder="Tell us about yourself..." disabled></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Interests</label>
+                    <input type="text" class="form-input" id="interests" placeholder="Meditation, Yoga, Reading..." disabled>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Wellness Goals</label>
+                    <textarea class="form-input" id="goals" rows="3" placeholder="What are your wellness goals?" disabled></textarea>
+                </div>
+                <div class="form-group" id="editButtons" style="display: none;">
+                    <button class="btn btn-primary" onclick="saveProfile()">
+                        <span>💾</span> Save Profile
+                    </button>
+                    <button class="btn btn-secondary" onclick="cancelEdit()">
+                        <span>❌</span> Cancel
+                    </button>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h2 class="section-title">
+                    <span>🧘</span>
+                    Wellness Journey
+                </h2>
+                <div class="wellness-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="meditationDays">0</div>
+                        <div class="stat-label">Meditation Days</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="moodEntries">0</div>
+                        <div class="stat-label">Mood Entries</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="journalEntries">0</div>
+                        <div class="stat-label">Journal Entries</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="currentStreak">0</div>
+                        <div class="stat-label">Current Streak</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h2 class="section-title">
+                    <span>🏆</span>
+                    Achievements
+                </h2>
+                <div class="achievements" id="achievementsList">
+                    <div class="achievement-badge">
+                        <span>🌟</span> Welcome to Relixify
+                    </div>
+                </div>
+                <p style="margin-top: 1rem; color: var(--text-muted); font-style: italic;">
+                    Complete your profile to unlock personalized wellness insights!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="avatarInput" accept="image/*" style="display: none;" onchange="handleAvatarUpload(event)">
+
+    <script>
+        let isEditMode = false;
+        let currentUser = null;
+
+        // Initialize profile on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+            loadProfile();
+            updateWellnessStats();
+            loadAchievements();
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('edit') === 'true') {
+                toggleEditMode();
+            }
+        });
+
+        function checkLoginStatus() {
+            const session = localStorage.getItem('relixify-session');
+            if (!session) {
+                window.location.href = 'login-signup.html';
+                return;
+            }
+            
+            const sessionData = JSON.parse(session);
+            if (sessionData.expiresAt <= Date.now()) {
+                localStorage.removeItem('relixify-session');
+                window.location.href = 'login-signup.html';
+                return;
+            }
+            
+            currentUser = sessionData.email || sessionData.name;
+        }
+
+        function loadProfile() {
+            if (!currentUser) return;
+            
+            const session = localStorage.getItem('relixify-session');
+            const sessionData = JSON.parse(session);
+            const userData = JSON.parse(localStorage.getItem(`relixify-profile-${currentUser}`) || '{}');
+            
+            // Load basic info
+            document.getElementById('fullName').value = userData.fullName || sessionData.name || '';
+            document.getElementById('email').value = sessionData.email || currentUser;
+            document.getElementById('username').value = userData.username || (sessionData.name ? sessionData.name.toLowerCase().replace(/\s+/g, '') : currentUser.split('@')[0]);
+            document.getElementById('dob').value = userData.dob || '';
+            document.getElementById('gender').value = userData.gender || '';
+            document.getElementById('bio').value = userData.bio || '';
+            document.getElementById('interests').value = userData.interests || '';
+            document.getElementById('goals').value = userData.goals || '';
+            
+            // Update display name
+            const displayName = userData.fullName ? userData.fullName.split(' ')[0] : (sessionData.name ? sessionData.name.split(' ')[0] : currentUser.split('@')[0]);
+            document.getElementById('userName').textContent = displayName;
+            
+            // Load avatar
+            if (userData.avatar) {
+                document.getElementById('avatarDisplay').innerHTML = `<img src="${userData.avatar}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" alt="Profile Avatar">`;
+            } else {
+                const initials = displayName.split(' ').map(word => word.charAt(0)).join('').toUpperCase().substring(0, 2);
+                document.getElementById('avatarDisplay').textContent = initials;
+            }
+            
+            // Calculate and update completion percentage
+            updateCompletionPercentage();
+        }
+
+        function updateCompletionPercentage() {
+            const fields = ['fullName', 'username', 'dob', 'gender', 'bio', 'interests', 'goals'];
+            let completedFields = 1; // Email is always present
+            
+            fields.forEach(field => {
+                if (document.getElementById(field).value.trim()) {
+                    completedFields++;
+                }
+            });
+            
+            // Check for avatar
+            const avatarDisplay = document.getElementById('avatarDisplay');
+            if (avatarDisplay.innerHTML.includes('<img')) {
+                completedFields++;
+            }
+            
+            const totalFields = fields.length + 2; // +2 for email and avatar
+            const percentage = Math.round((completedFields / totalFields) * 100);
+            
+            document.getElementById('completionPercent').textContent = percentage;
+            document.getElementById('completionBar').style.width = percentage + '%';
+            
+            const motivationalMessages = {
+                20: "Great start! Complete your profile to unlock personalized wellness insights!",
+                40: "You're making progress! Add more details to enhance your experience.",
+                60: "Halfway there! Your wellness journey is taking shape.",
+                80: "Almost complete! Just a few more details to go.",
+                100: "Perfect! Your profile is complete and ready for personalized insights!"
+            };
+            
+            const messageKey = Math.floor(percentage / 20) * 20;
+            const motivationalText = document.querySelector('.profile-section:last-child p');
+            if (motivationalText) {
+                motivationalText.textContent = motivationalMessages[messageKey] || motivationalMessages[20];
+            }
+        }
+
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const inputs = document.querySelectorAll('.form-input:not(#email)'); // Email should remain disabled
+            const editButtons = document.getElementById('editButtons');
+            
+            if (isEditMode) {
+                inputs.forEach(input => input.disabled = false);
+                editButtons.style.display = 'block';
+                document.body.classList.add('edit-mode');
+                showNotification('Edit mode enabled - Make your changes and save!', 'info');
+            } else {
+                inputs.forEach(input => input.disabled = true);
+                editButtons.style.display = 'none';
+                document.body.classList.remove('edit-mode');
+            }
+            
+            // Close dropdown if open
+            const dropdown = document.getElementById('profileDropdown');
+            if (dropdown.classList.contains('show')) {
+                toggleProfileDropdown();
+            }
+        }
+
+        function saveProfile() {
+            if (!currentUser) return;
+            
+            const existingData = JSON.parse(localStorage.getItem(`relixify-profile-${currentUser}`) || '{}');
+            
+            const userData = {
+                ...existingData,
+                email: currentUser,
+                fullName: document.getElementById('fullName').value,
+                username: document.getElementById('username').value,
+                dob: document.getElementById('dob').value,
+                gender: document.getElementById('gender').value,
+                bio: document.getElementById('bio').value,
+                interests: document.getElementById('interests').value,
+                goals: document.getElementById('goals').value,
+                avatar: document.getElementById('avatarDisplay').innerHTML.includes('<img') ? 
+                       document.getElementById('avatarDisplay').querySelector('img').src : null,
+                lastUpdated: new Date().toISOString()
+            };
+            
+            localStorage.setItem(`relixify-profile-${currentUser}`, JSON.stringify(userData));
+            
+            const session = JSON.parse(localStorage.getItem('relixify-session'));
+            if (userData.fullName) {
+                session.name = userData.fullName;
+                localStorage.setItem('relixify-session', JSON.stringify(session));
+            }
+            
+            // Update display name
+            const displayName = userData.fullName ? userData.fullName.split(' ')[0] : currentUser.split('@')[0];
+            document.getElementById('userName').textContent = displayName;
+            
+            updateCompletionPercentage();
+            toggleEditMode();
+            showNotification('Profile saved successfully! Your wellness journey is now more personalized.', 'success');
+            
+            setTimeout(() => {
+                loadAchievements();
+            }, 500);
+        }
+
+        function cancelEdit() {
+            loadProfile(); // Reload original data
+            toggleEditMode();
+            showNotification('Changes cancelled', 'info');
+        }
+
+        function uploadAvatar() {
+            document.getElementById('avatarInput').click();
+        }
+
+        function handleAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('avatarDisplay').innerHTML = 
+                        `<img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" alt="Profile Avatar">`;
+                    updateCompletionPercentage();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function updateWellnessStats() {
+            const meditationData = JSON.parse(localStorage.getItem('relixify-meditation-streak') || '{"current": 0, "total": 0}');
+            const moodData = JSON.parse(localStorage.getItem('relixify-mood-history') || '[]');
+            const journalData = JSON.parse(localStorage.getItem('relixify-journal-entries') || '[]');
+            
+            document.getElementById('meditationDays').textContent = meditationData.total || 0;
+            document.getElementById('moodEntries').textContent = moodData.length;
+            document.getElementById('journalEntries').textContent = journalData.length;
+            document.getElementById('currentStreak').textContent = meditationData.current || 0;
+        }
+
+        function loadAchievements() {
+            const achievements = [];
+            const userData = JSON.parse(localStorage.getItem(`relixify-profile-${currentUser}`) || '{}');
+            const completionPercent = parseInt(document.getElementById('completionPercent').textContent);
+            
+            achievements.push({ icon: '🌟', text: 'Welcome to Relixify' });
+            
+            if (userData.fullName) {
+                achievements.push({ icon: '👤', text: 'Identity Established' });
+            }
+            
+            if (userData.avatar) {
+                achievements.push({ icon: '📸', text: 'Picture Perfect' });
+            }
+            
+            if (completionPercent >= 30) {
+                achievements.push({ icon: '📝', text: 'Profile Explorer' });
+            }
+            
+            if (completionPercent >= 60) {
+                achievements.push({ icon: '⭐', text: 'Detail Oriented' });
+            }
+            
+            if (completionPercent >= 100) {
+                achievements.push({ icon: '✨', text: 'Profile Master' });
+            }
+            
+            const moodEntries = parseInt(document.getElementById('moodEntries').textContent);
+            if (moodEntries >= 3) {
+                achievements.push({ icon: '😊', text: 'Mood Tracker' });
+            }
+            if (moodEntries >= 7) {
+                achievements.push({ icon: '🎭', text: 'Emotion Expert' });
+            }
+            
+            const journalEntries = parseInt(document.getElementById('journalEntries').textContent);
+            if (journalEntries >= 3) {
+                achievements.push({ icon: '📖', text: 'Mindful Writer' });
+            }
+            if (journalEntries >= 10) {
+                achievements.push({ icon: '✍️', text: 'Journal Master' });
+            }
+            
+            const currentStreak = parseInt(document.getElementById('currentStreak').textContent);
+            if (currentStreak >= 3) {
+                achievements.push({ icon: '🔥', text: 'Getting Started' });
+            }
+            if (currentStreak >= 7) {
+                achievements.push({ icon: '💪', text: 'Consistency Champion' });
+            }
+            if (currentStreak >= 30) {
+                achievements.push({ icon: '🏆', text: 'Mindfulness Master' });
+            }
+            
+            if (userData.goals && userData.goals.length > 20) {
+                achievements.push({ icon: '🎯', text: 'Goal Setter' });
+            }
+            
+            if (userData.interests && userData.interests.split(',').length >= 3) {
+                achievements.push({ icon: '🌈', text: 'Well Rounded' });
+            }
+            
+            // Render achievements
+            const achievementsList = document.getElementById('achievementsList');
+            achievementsList.innerHTML = achievements.map(achievement => 
+                `<div class="achievement-badge">
+                    <span>${achievement.icon}</span> ${achievement.text}
+                </div>`
+            ).join('');
+        }
+
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        function showSettings() {
+            showNotification('Settings feature coming soon!', 'info');
+            toggleProfileDropdown();
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('relixify-session');
+                showNotification('Logged out successfully', 'success');
+                setTimeout(() => {
+                    window.location.href = 'login-signup.html';
+                }, 1000);
+            }
+        }
+
+        function goBack() {
+            window.location.href = 'index.html';
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('relixify-theme', newTheme);
+            
+            const themeIcon = document.getElementById('themeIcon');
+            themeIcon.textContent = newTheme === 'dark' ? '🌙' : '☀️';
+        }
+
+        function showNotification(message, type = 'info') {
+            // Remove existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => notification.classList.add('show'), 100);
+            
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('profileDropdown');
+            const profileBtn = event.target.closest('.dropdown');
+            
+            if (!profileBtn && dropdown.classList.contains('show')) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Load theme on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('relixify-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.getElementById('themeIcon').textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+        });
+    </script>
+</body>
+</html>

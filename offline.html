@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline - Relixify</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --bg: #0f0f23;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --text: #ffffff;
+            --text-muted: #a1a1aa;
+            --border: rgba(255, 255, 255, 0.1);
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --border-radius: 12px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(-45deg, #0f0f23, #1a1a3e, #2d1b69, #1e1b4b);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: var(--text);
+            margin: 0;
+            padding: var(--space-xl);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .offline-container {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: var(--space-xl);
+            text-align: center;
+            max-width: 500px;
+            border: 1px solid var(--border);
+        }
+
+        .offline-icon {
+            font-size: 4rem;
+            margin-bottom: var(--space-lg);
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: var(--space-md);
+            color: var(--primary);
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: var(--space-lg);
+            line-height: 1.6;
+        }
+
+        .offline-features {
+            text-align: left;
+            margin: var(--space-lg) 0;
+        }
+
+        .offline-features h3 {
+            margin-bottom: var(--space-md);
+        }
+
+        .offline-features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .offline-features li {
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .offline-features li:last-child {
+            border-bottom: none;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: var(--space-md) var(--space-lg);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-container">
+        <div class="offline-icon">📱</div>
+        <h1>You're Offline</h1>
+        <p>Don't worry! Relixify works offline too. You can still access many features without an internet connection.</p>
+        
+        <div class="offline-features">
+            <h3>Available Offline:</h3>
+            <ul>
+                <li>🎮 Play wellness games (Memory Match, Breathing Bubble, Quick Puzzle)</li>
+                <li>📝 Write in your journal (saves locally)</li>
+                <li>🧘 Access downloaded meditations</li>
+                <li>🤖 Basic AI assistant responses</li>
+                <li>📊 View your progress and stats</li>
+                <li>⚙️ Adjust settings and preferences</li>
+            </ul>
+        </div>
+        
+        <button class="btn" onclick="window.location.href='/'">Return to App</button>
+        
+        <p style="margin-top: var(--space-lg); font-size: 0.9rem;">
+            Your data will sync automatically when you're back online.
+        </p>
+    </div>
+</body>
+</html>

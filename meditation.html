@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meditation - Relixify - Your AI-Powered Mental Wellness Companion</title>
+    <meta name="description" content="Find peace and clarity through guided meditation sessions with video support and bilingual content">
+    
+    <!-- Performance optimizations -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="appointment.html" as="document">
+    
+    <!-- PWA setup -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <link rel="apple-touch-icon" href="/icon-192x192.png">
+    
+    <!-- Enhanced fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* Enhanced CSS Variables with multiple themes */
+        :root {
+            /* Light theme (default) */
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --bg: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --bg-glass: rgba(255, 255, 255, 0.1);
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-glass: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --backdrop-blur: blur(20px);
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        [data-theme="dark"] {
+            --primary: #818cf8;
+            --primary-light: #a5b4fc;
+            --primary-dark: #6366f1;
+            --secondary: #22d3ee;
+            --success: #34d399;
+            --warning: #fbbf24;
+            --error: #f87171;
+            --bg: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: rgba(30, 41, 59, 0.95);
+            --bg-glass: rgba(30, 41, 59, 0.1);
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            --shadow-glass: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --gradient-bg: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        }
+
+        [data-theme="zen"] {
+            --primary: #059669;
+            --primary-light: #10b981;
+            --primary-dark: #047857;
+            --secondary: #0891b2;
+            --success: #10b981;
+            --warning: #d97706;
+            --error: #dc2626;
+            --bg: #f0fdf4;
+            --bg-secondary: #ecfdf5;
+            --bg-card: rgba(240, 253, 244, 0.95);
+            --bg-glass: rgba(240, 253, 244, 0.1);
+            --text: #14532d;
+            --text-muted: #16a34a;
+            --border: #bbf7d0;
+            --shadow: 0 4px 6px -1px rgba(5, 150, 105, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(5, 150, 105, 0.1);
+            --shadow-glass: 0 25px 50px -12px rgba(5, 150, 105, 0.25);
+            --gradient-primary: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --gradient-secondary: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            --gradient-success: linear-gradient(135deg, #6ee7b7 0%, #34d399 100%);
+            --gradient-bg: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+        }
+
+        /* Enhanced spacing and typography system */
+        :root {
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 1.875rem;
+            --font-size-4xl: 2.25rem;
+            --border-radius: 12px;
+            --border-radius-sm: 8px;
+            --border-radius-lg: 16px;
+            --border-radius-xl: 20px;
+            --border-radius-full: 9999px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Base styles with enhanced performance */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--gradient-bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: var(--transition);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Enhanced header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: var(--bg-card);
+            backdrop-filter: var(--backdrop-blur);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 var(--space-xl);
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-left h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        /* Enhanced theme toggle */
+        .theme-toggle {
+            display: flex;
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius-full);
+            padding: var(--space-xs);
+            border: 1px solid var(--border);
+        }
+
+        .theme-btn {
+            background: none;
+            border: none;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--border-radius-full);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: var(--font-size-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            height: 40px;
+        }
+
+        .theme-btn.active {
+            background: var(--primary);
+            transform: scale(1.1);
+            box-shadow: var(--shadow);
+        }
+
+        .theme-btn:hover {
+            background: var(--primary-light);
+            transform: scale(1.05);
+        }
+
+        /* Enhanced profile dropdown */
+        .profile-dropdown {
+            position: relative;
+        }
+
+        .profile-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: var(--border-radius-full);
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .profile-btn:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--bg-card);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-glass);
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: var(--transition);
+            z-index: 1001;
+            margin-top: var(--space-sm);
+        }
+
+        .dropdown-menu.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md) var(--space-lg);
+            color: var(--text);
+            text-decoration: none;
+            transition: var(--transition);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background: var(--bg-secondary);
+            color: var(--primary);
+        }
+
+        /* Enhanced sidebar toggle */
+        .sidebar-toggle {
+            position: fixed;
+            top: 85px;
+            left: var(--space-lg);
+            width: 50px;
+            height: 50px;
+            background: var(--bg-card);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius-full);
+            cursor: pointer;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar-toggle:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .toggle-dots {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .toggle-dot {
+            width: 4px;
+            height: 4px;
+            background: currentColor;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .sidebar-toggle.active .toggle-dot:nth-child(1) {
+            transform: rotate(45deg) translate(3px, 3px);
+        }
+
+        .sidebar-toggle.active .toggle-dot:nth-child(2) {
+            opacity: 0;
+        }
+
+        .sidebar-toggle.active .toggle-dot:nth-child(3) {
+            transform: rotate(-45deg) translate(3px, -3px);
+        }
+
+        /* Enhanced sidebar */
+        .sidebar {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 280px;
+            height: calc(100vh - 70px);
+            background: var(--bg-card);
+            backdrop-filter: var(--backdrop-blur);
+            border-right: 1px solid var(--border);
+            padding: var(--space-2xl) var(--space-lg);
+            overflow-y: auto;
+            transition: var(--transition);
+            z-index: 998;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .sidebar.hidden {
+            transform: translateX(-100%);
+        }
+
+        .sidebar h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: var(--space-xs);
+        }
+
+        .sidebar p {
+            color: var(--text-muted);
+            font-size: var(--font-size-sm);
+            text-align: center;
+            margin-bottom: var(--space-2xl);
+        }
+
+        /* Enhanced navigation */
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md) var(--space-lg);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            transform: scaleY(0);
+            transition: var(--transition);
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: var(--bg-secondary);
+            color: var(--primary);
+            transform: translateX(8px);
+        }
+
+        .nav-item:hover::before,
+        .nav-item.active::before {
+            transform: scaleY(1);
+        }
+
+        .nav-item span:first-child {
+            font-size: var(--font-size-lg);
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Enhanced main content */
+        .main-content {
+            margin-left: 280px;
+            margin-top: 70px;
+            padding: var(--space-2xl);
+            min-height: calc(100vh - 70px);
+            transition: var(--transition);
+        }
+
+        .main-content.expanded {
+            margin-left: 0;
+        }
+
+        /* Enhanced section header */
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-3xl);
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: var(--font-size-4xl);
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-md);
+        }
+
+        .section-subtitle {
+            font-size: var(--font-size-lg);
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto var(--space-xl);
+            line-height: 1.6;
+        }
+
+        /* Enhanced language selector */
+        .language-selector {
+            display: flex;
+            gap: var(--space-sm);
+            justify-content: center;
+            margin-top: var(--space-lg);
+        }
+
+        .language-btn {
+            padding: var(--space-md) var(--space-xl);
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: var(--border-radius-full);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .language-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .language-btn.active {
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .language-btn.active::before {
+            left: 0;
+        }
+
+        .language-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Enhanced meditation cards */
+        .horizontal-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: var(--space-2xl);
+            margin-bottom: var(--space-3xl);
+        }
+
+        .meditation-card {
+            background: var(--bg-card);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius-xl);
+            padding: var(--space-2xl);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .meditation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .meditation-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-glass);
+        }
+
+        .meditation-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .meditation-card.featured-playlist {
+            background: var(--gradient-success);
+            color: white;
+            border: none;
+        }
+
+        .meditation-card.featured-playlist .meditation-header h3,
+        .meditation-card.featured-playlist .meditation-header p {
+            color: white;
+        }
+
+        .meditation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-xl);
+        }
+
+        .meditation-info h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            line-height: 1.3;
+        }
+
+        .meditation-info p {
+            font-size: var(--font-size-sm);
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .meditation-duration {
+            background: var(--primary);
+            color: white;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--border-radius-full);
+            font-size: var(--font-size-xs);
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: var(--shadow);
+        }
+
+        /* Enhanced video container */
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            margin-bottom: var(--space-xl);
+            box-shadow: var(--shadow);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: var(--border-radius-lg);
+        }
+
+        /* Enhanced buttons */
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: var(--space-md) var(--space-xl);
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius-full);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            width: 100%;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: var(--transition-slow);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .playlist-btn {
+            background: var(--gradient-secondary) !important;
+        }
+
+        /* Enhanced meditation tips */
+        .meditation-tips {
+            margin-top: var(--space-3xl);
+            text-align: center;
+        }
+
+        .meditation-tips h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            margin-bottom: var(--space-2xl);
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-xl);
+        }
+
+        .tip-card {
+            background: var(--bg-card);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius-xl);
+            padding: var(--space-2xl);
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-secondary);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-glass);
+        }
+
+        .tip-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tip-icon {
+            font-size: var(--font-size-4xl);
+            margin-bottom: var(--space-lg);
+            display: block;
+        }
+
+        .tip-card h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+            color: var(--text);
+        }
+
+        .tip-card p {
+            font-size: var(--font-size-sm);
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Enhanced toast notifications */
+        .toast-container {
+            position: fixed;
+            top: 90px;
+            right: var(--space-lg);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .toast {
+            background: var(--bg-card);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius-lg);
+            padding: var(--space-md) var(--space-lg);
+            box-shadow: var(--shadow-glass);
+            animation: slideIn 0.3s ease-out;
+            max-width: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--error);
+        }
+
+        .toast.info {
+            border-left: 4px solid var(--primary);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        /* Enhanced responsive design */
+        @media (max-width: 1200px) {
+            .horizontal-content {
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+                gap: var(--space-xl);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 260px;
+            }
+            
+            .main-content {
+                margin-left: 260px;
+                padding: var(--space-xl);
+            }
+            
+            .horizontal-content {
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: var(--space-lg);
+            }
+
+            .section-title {
+                font-size: var(--font-size-3xl);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 var(--space-lg);
+            }
+
+            .header-right {
+                gap: var(--space-md);
+            }
+
+            .sidebar {
+                width: 100%;
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: var(--space-lg);
+            }
+            
+            .main-content.expanded {
+                margin-left: 0;
+            }
+            
+            .horizontal-content {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+            
+            .section-title {
+                font-size: var(--font-size-3xl);
+            }
+            
+            .tips-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .sidebar-toggle {
+                top: 80px;
+                left: var(--space-md);
+            }
+
+            .toast-container {
+                right: var(--space-md);
+                left: var(--space-md);
+            }
+
+            .toast {
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: var(--space-md);
+            }
+            
+            .meditation-card {
+                padding: var(--space-lg);
+            }
+            
+            .section-title {
+                font-size: var(--font-size-2xl);
+            }
+            
+            .sidebar-toggle {
+                width: 44px;
+                height: 44px;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .horizontal-content {
+                grid-template-columns: 1fr;
+                gap: var(--space-md);
+            }
+
+            .language-selector {
+                flex-direction: column;
+                align-items: center;
+                gap: var(--space-sm);
+            }
+
+            .language-btn {
+                width: 200px;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .main-content {
+                padding: var(--space-sm);
+            }
+            
+            .meditation-card {
+                padding: var(--space-md);
+            }
+            
+            .horizontal-content {
+                gap: var(--space-sm);
+            }
+
+            .header {
+                padding: 0 var(--space-md);
+            }
+
+            .sidebar-toggle {
+                left: var(--space-sm);
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            opacity: 0;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Focus styles for accessibility */
+        .nav-item:focus,
+        .btn:focus,
+        .language-btn:focus,
+        .theme-btn:focus,
+        .profile-btn:focus,
+        .sidebar-toggle:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: var(--border-radius-full);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+    </style>
+</head>
+<body class="loading">
+    <!-- Enhanced header -->
+    <header class="header">
+        <div class="header-left">
+            <h1>Meditation</h1>
+        </div>
+        
+        <div class="header-right">
+            <!-- Enhanced theme toggle -->
+            <div class="theme-toggle">
+                <button class="theme-btn active" onclick="setTheme('light')" title="Light Theme" aria-label="Switch to light theme">☀️</button>
+                <button class="theme-btn" onclick="setTheme('dark')" title="Dark Theme" aria-label="Switch to dark theme">🌙</button>
+                <button class="theme-btn" onclick="setTheme('zen')" title="Zen Theme" aria-label="Switch to zen theme">🧘</button>
+            </div>
+            
+            <!-- Enhanced profile dropdown -->
+            <div class="profile-dropdown">
+                <button class="profile-btn" onclick="toggleProfileDropdown()" aria-label="Open profile menu" aria-expanded="false">
+                    JD
+                </button>
+                <div class="dropdown-menu" id="profileDropdown">
+                    <a href="#" class="dropdown-item">
+                        <span>👤</span>
+                        <span>Profile</span>
+                    </a>
+                    <a href="settings.html" class="dropdown-item">
+                        <span>⚙️</span>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#" class="dropdown-item" onclick="logout()">
+                        <span>🚪</span>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Enhanced three-dot toggle button -->
+    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" aria-label="Toggle sidebar" aria-expanded="true">
+        <div class="toggle-dots">
+            <div class="toggle-dot"></div>
+            <div class="toggle-dot"></div>
+            <div class="toggle-dot"></div>
+        </div>
+    </button>
+
+    <div style="display: flex;">
+        <!-- Enhanced sidebar with navigation -->
+        <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+            <div>
+                <h2>Relixify</h2>
+                <p>Your AI Wellness Companion</p>
+            </div>
+            
+            <nav class="nav-menu" role="menubar">
+                <a href="index.html" class="nav-item" role="menuitem" tabindex="0">
+                    <span aria-hidden="true">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="mood.html" class="nav-item" role="menuitem" tabindex="0">
+                    <span aria-hidden="true">😊</span>
+                    <span>Mood Tracker</span>
+                </a>
+                <a href="meditation.html" class="nav-item active" role="menuitem" tabindex="0">
+                    <span aria-hidden="true">🧘</span>
+                    <span>Meditation</span>
+                </a>
+                <a href="therapy.html" class="nav-item" role="menuitem" tabindex="0">
+                    <span aria-hidden="true">💬</span>
+                    <span>AI Therapy</span>
+                </a>
+                <a href="journal.html" class="nav-item" role="menuitem" tabindex="0">
+                    <span aria-hidden="true">📝</span>
+                    <span>Journal</span>
+                </a>
+                <a href="games.html" class="nav-item" role="menuitem" tabindex="0">
+                    <span aria-hidden="true">🎮</span>
+                    <span>Games</span>
+                </a>
+                <a href="offline-content.html" class="nav-item" role="menuitem" tabindex="0">
+                    <span aria-hidden="true">📱</span>
+                    <span>Offline Access</span>
+                </a>
+                <a href="appointment.html" class="nav-item" role="menuitem" tabindex="0">
+                    <span aria-hidden="true">🩺</span>
+                    <span>Book Appointment</span>
+                </a>
+                <a href="progress.html" class="nav-item" role="menuitem" tabindex="0">
+                    <span aria-hidden="true">📈</span>
+                    <span>Progress</span>
+                </a>
+                <a href="community.html" class="nav-item" role="menuitem" tabindex="0">
+                    <span aria-hidden="true">👥</span>
+                    <span>Community</span>
+                </a>
+                <a href="settings.html" class="nav-item" role="menuitem" tabindex="0">
+                    <span aria-hidden="true">⚙</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main content area -->
+        <main class="main-content" id="mainContent" role="main">
+            <div class="section-header">
+                <h1 class="section-title">Meditation Center</h1>
+                <p class="section-subtitle">Find peace and clarity through guided meditation sessions with video support and bilingual content</p>
+                
+                <!-- Language selector for bilingual support -->
+                <div class="language-selector">
+                    <button class="language-btn active" onclick="setLanguage('en')" data-lang="en">
+                        🇺🇸 English
+                    </button>
+                    <button class="language-btn" onclick="setLanguage('hi')" data-lang="hi">
+                        🇮🇳 हिंदी (Hindi)
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Horizontal layout for meditation content -->
+            <div class="horizontal-content">
+                <div class="meditation-card">
+                    <div class="meditation-header">
+                        <div class="meditation-info">
+                            <h3 data-en="Mindfulness Meditation" data-hi="माइंडफुलनेस मेडिटेशन">Mindfulness Meditation</h3>
+                            <p data-en="Focus on the present moment and cultivate awareness through guided mindfulness practices" data-hi="वर्तमान क्षण पर ध्यान दें और जागरूकता विकसित करें">Focus on the present moment and cultivate awareness through guided mindfulness practices</p>
+                        </div>
+                        <div class="meditation-duration">10 min</div>
+                    </div>
+                    
+                    <!-- YouTube video integration -->
+                    <div class="video-container">
+                        <iframe id="mindfulness-en" src="https://www.youtube.com/embed/ZToicYcHIOU?enablejsapi=1" allowfullscreen loading="lazy"></iframe>
+                        <iframe id="mindfulness-hi" src="https://www.youtube.com/embed/8ln4XfRi6uw?enablejsapi=1" style="display: none;" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    
+                    <button class="btn" onclick="playMeditationVideo('mindfulness')">
+                        <span>▶</span>
+                        <span data-en="Start Session" data-hi="सत्र शुरू करें">Start Session</span>
+                    </button>
+                </div>
+
+                <div class="meditation-card">
+                    <div class="meditation-header">
+                        <div class="meditation-info">
+                            <h3 data-en="Breathing Exercise" data-hi="श्वास अभ्यास">Breathing Exercise</h3>
+                            <p data-en="Calm your mind with guided breathing techniques and relaxation methods" data-hi="निर्देशित श्वास तकनीकों से अपने मन को शांत करें">Calm your mind with guided breathing techniques and relaxation methods</p>
+                        </div>
+                        <div class="meditation-duration">5 min</div>
+                    </div>
+                    
+                    <div class="video-container">
+                        <iframe id="breathing-en" src="https://www.youtube.com/embed/tybOi4hjZFQ?enablejsapi=1" allowfullscreen loading="lazy"></iframe>
+                        <iframe id="breathing-hi" src="https://www.youtube.com/embed/8ln4XfRi6uw?enablejsapi=1" style="display: none;" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    
+                    <button class="btn" onclick="playMeditationVideo('breathing')">
+                        <span>▶</span>
+                        <span data-en="Start Session" data-hi="सत्र शुरू करें">Start Session</span>
+                    </button>
+                </div>
+
+                <div class="meditation-card">
+                    <div class="meditation-header">
+                        <div class="meditation-info">
+                            <h3 data-en="Sleep Meditation" data-hi="नींद मेडिटेशन">Sleep Meditation</h3>
+                            <p data-en="Prepare your mind and body for restful sleep with soothing meditation" data-hi="आरामदायक नींद के लिए अपने मन और शरीर को तैयार करें">Prepare your mind and body for restful sleep with soothing meditation</p>
+                        </div>
+                        <div class="meditation-duration">20 min</div>
+                    </div>
+                    
+                    <div class="video-container">
+                        <iframe id="sleep-en" src="https://www.youtube.com/embed/aEqlQvczMJQ?enablejsapi=1" allowfullscreen loading="lazy"></iframe>
+                        <iframe id="sleep-hi" src="https://www.youtube.com/embed/8ln4XfRi6uw?enablejsapi=1" style="display: none;" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    
+                    <button class="btn" onclick="playMeditationVideo('sleep')">
+                        <span>▶</span>
+                        <span data-en="Start Session" data-hi="सत्र शुरू करें">Start Session</span>
+                    </button>
+                </div>
+
+                <div class="meditation-card">
+                    <div class="meditation-header">
+                        <div class="meditation-info">
+                            <h3 data-en="Stress Relief" data-hi="तनाव मुक्ति">Stress Relief</h3>
+                            <p data-en="Release tension and find inner peace through stress-relief meditation" data-hi="तनाव मुक्त करें और आंतरिक शांति पाएं">Release tension and find inner peace through stress-relief meditation</p>
+                        </div>
+                        <div class="meditation-duration">15 min</div>
+                    </div>
+                    
+                    <div class="video-container">
+                        <iframe id="stress-en" src="https://www.youtube.com/embed/inpok4MKVLM?enablejsapi=1" allowfullscreen loading="lazy"></iframe>
+                        <iframe id="stress-hi" src="https://www.youtube.com/embed/8ln4XfRi6uw?enablejsapi=1" style="display: none;" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    
+                    <button class="btn" onclick="playMeditationVideo('stress')">
+                        <span>▶</span>
+                        <span data-en="Start Session" data-hi="सत्र शुरू करें">Start Session</span>
+                    </button>
+                </div>
+
+                <!-- Featured playlist section -->
+                <div class="meditation-card featured-playlist">
+                    <div class="meditation-header">
+                        <div class="meditation-info">
+                            <h3 data-en="Complete Hindi Meditation Playlist" data-hi="संपूर्ण हिंदी मेडिटेशन प्लेलिस्ट">Complete Hindi Meditation Playlist</h3>
+                            <p data-en="Comprehensive collection of guided meditations in Hindi for all levels" data-hi="हिंदी में निर्देशित मेडिटेशन का व्यापक संग्रह">Comprehensive collection of guided meditations in Hindi for all levels</p>
+                        </div>
+                        <div class="meditation-duration">Various</div>
+                    </div>
+                    
+                    <div class="video-container">
+                        <iframe id="playlist-en" src="https://www.youtube.com/embed/videoseries?list=PLrAXtmRdnEQy661Dy9S2YoP4P2Wm1jobn&enablejsapi=1" allowfullscreen loading="lazy"></iframe>
+                        <iframe id="playlist-hi" src="https://www.youtube.com/embed/videoseries?list=PL9uK6jbdzfVcmKj1uRKs2fMKW28a5R8nm&enablejsapi=1" style="display: none;" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    
+                    <button class="btn playlist-btn" onclick="playMeditationVideo('playlist')">
+                        <span>📋</span>
+                        <span data-en="Browse Playlist" data-hi="प्लेलिस्ट देखें">Browse Playlist</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Enhanced meditation tips section -->
+            <div class="meditation-tips">
+                <h3 data-en="Meditation Tips" data-hi="मेडिटेशन टिप्स">Meditation Tips</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">🧘‍♀️</div>
+                        <h4 data-en="Find a Quiet Space" data-hi="शांत जगह खोजें">Find a Quiet Space</h4>
+                        <p data-en="Choose a peaceful environment free from distractions to enhance your meditation experience" data-hi="विकर्षणों से मुक्त शांतिपूर्ण वातावरण चुनें">Choose a peaceful environment free from distractions to enhance your meditation experience</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">⏰</div>
+                        <h4 data-en="Start Small" data-hi="छोटी शुरुआत करें">Start Small</h4>
+                        <p data-en="Begin with 5-10 minutes daily and gradually increase duration as you build consistency" data-hi="दैनिक 5-10 मिनट से शुरू करें और धीरे-धीरे बढ़ाएं">Begin with 5-10 minutes daily and gradually increase duration as you build consistency</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">🎯</div>
+                        <h4 data-en="Be Consistent" data-hi="निरंतर रहें">Be Consistent</h4>
+                        <p data-en="Practice at the same time each day for best results and to develop a sustainable habit" data-hi="सर्वोत्तम परिणामों के लिए प्रतिदिन एक ही समय पर अभ्यास करें">Practice at the same time each day for best results and to develop a sustainable habit</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">💝</div>
+                        <h4 data-en="Be Patient" data-hi="धैर्य रखें">Be Patient</h4>
+                        <p data-en="Meditation is a journey of self-discovery, not a destination. Embrace the process" data-hi="मेडिटेशन एक यात्रा है, मंजिल नहीं">Meditation is a journey of self-discovery, not a destination. Embrace the process</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Toast container for notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Enhanced JavaScript with meditation functionality -->
+    <script>
+        let currentLanguage = 'en';
+
+        // Enhanced theme management
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            
+            // Update active theme button
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[onclick="setTheme('${theme}')"]`).classList.add('active');
+            
+            showToast(`Switched to ${theme} theme`, 'success');
+        }
+
+        // Load saved theme
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            setTheme(savedTheme);
+        }
+
+        // Enhanced sidebar toggle with smooth animations
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            const toggleBtn = document.getElementById('sidebarToggle');
+            
+            sidebar.classList.toggle('hidden');
+            mainContent.classList.toggle('expanded');
+            toggleBtn.classList.toggle('active');
+            
+            // Update ARIA attributes
+            const isExpanded = !sidebar.classList.contains('hidden');
+            toggleBtn.setAttribute('aria-expanded', isExpanded);
+            
+            // Save state
+            localStorage.setItem('sidebarHidden', sidebar.classList.contains('hidden'));
+        }
+
+        // Load saved sidebar state
+        function loadSidebarState() {
+            const isHidden = localStorage.getItem('sidebarHidden') === 'true';
+            if (isHidden) {
+                toggleSidebar();
+            }
+        }
+
+        // Enhanced profile dropdown
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profileDropdown');
+            const btn = document.querySelector('.profile-btn');
+            
+            dropdown.classList.toggle('show');
+            const isExpanded = dropdown.classList.contains('show');
+            btn.setAttribute('aria-expanded', isExpanded);
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('profileDropdown');
+            const btn = document.querySelector('.profile-btn');
+            
+            if (!dropdown.contains(event.target) && !btn.contains(event.target)) {
+                dropdown.classList.remove('show');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Enhanced toast notifications
+        function showToast(message, type = 'info', duration = 3000) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            
+            container.appendChild(toast);
+            
+            // Auto remove
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease-in forwards';
+                setTimeout(() => {
+                    if (container.contains(toast)) {
+                        container.removeChild(toast);
+                    }
+                }, 300);
+            }, duration);
+        }
+
+        // Logout functionality
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.clear();
+                sessionStorage.clear();
+                showToast('Logged out successfully', 'success');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1000);
+            }
+        }
+
+        // Language switching functionality
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('preferredLanguage', lang);
+            
+            // Update active language button
+            document.querySelectorAll('.language-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
+            
+            // Update text content
+            document.querySelectorAll('[data-en]').forEach(element => {
+                const text = element.getAttribute(`data-${lang}`);
+                if (text) {
+                    element.textContent = text;
+                }
+            });
+            
+            // Switch video iframes
+            const videoTypes = ['mindfulness', 'breathing', 'sleep', 'stress', 'playlist'];
+            videoTypes.forEach(type => {
+                const enVideo = document.getElementById(`${type}-en`);
+                const hiVideo = document.getElementById(`${type}-hi`);
+                
+                if (enVideo && hiVideo) {
+                    if (lang === 'hi') {
+                        enVideo.style.display = 'none';
+                        hiVideo.style.display = 'block';
+                    } else {
+                        enVideo.style.display = 'block';
+                        hiVideo.style.display = 'none';
+                    }
+                }
+            });
+            
+            showToast(`Language switched to ${lang === 'en' ? 'English' : 'Hindi'}`, 'success');
+        }
+
+        // Load saved language
+        function loadLanguage() {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+            setLanguage(savedLang);
+        }
+
+        // Meditation video functionality
+        function playMeditationVideo(type) {
+            const videoId = `${type}-${currentLanguage}`;
+            const iframe = document.getElementById(videoId);
+            
+            if (iframe) {
+                // Scroll to video
+                iframe.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Track meditation session
+                trackMeditationSession(type);
+                
+                showToast(`Starting ${type} meditation session`, 'success');
+            }
+        }
+
+        // Track meditation sessions
+        function trackMeditationSession(type) {
+            const sessions = JSON.parse(localStorage.getItem('meditationSessions')) || [];
+            const session = {
+                type: type,
+                language: currentLanguage,
+                timestamp: new Date().toISOString(),
+                date: new Date().toLocaleDateString()
+            };
+            
+            sessions.unshift(session);
+            // Keep only last 100 sessions for performance
+            if (sessions.length > 100) {
+                sessions.splice(100);
+            }
+            localStorage.setItem('meditationSessions', JSON.stringify(sessions));
+            
+            // Update streak
+            updateMeditationStreak();
+        }
+
+        // Update meditation streak
+        function updateMeditationStreak() {
+            const sessions = JSON.parse(localStorage.getItem('meditationSessions')) || [];
+            const today = new Date().toLocaleDateString();
+            const todaySessions = sessions.filter(session => session.date === today);
+            
+            if (todaySessions.length > 0) {
+                let streak = parseInt(localStorage.getItem('meditationStreak')) || 0;
+                const lastSessionDate = localStorage.getItem('lastMeditationDate');
+                
+                if (lastSessionDate !== today) {
+                    streak += 1;
+                    localStorage.setItem('meditationStreak', streak);
+                    localStorage.setItem('lastMeditationDate', today);
+                    
+                    if (streak > 1) {
+                        showToast(`🔥 ${streak} day meditation streak!`, 'success');
+                    }
+                }
+            }
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            // Ctrl/Cmd + B to toggle sidebar
+            if ((event.ctrlKey || event.metaKey) && event.key === 'b') {
+                event.preventDefault();
+                toggleSidebar();
+            }
+            
+            // Escape to close dropdowns
+            if (event.key === 'Escape') {
+                document.getElementById('profileDropdown').classList.remove('show');
+                document.querySelector('.profile-btn').setAttribute('aria-expanded', 'false');
+            }
+            
+            // L key to switch language
+            if (event.key === 'l' || event.key === 'L') {
+                if (!event.target.matches('input, textarea')) {
+                    const newLang = currentLanguage === 'en' ? 'hi' : 'en';
+                    setLanguage(newLang);
+                }
+            }
+        });
+
+        // Enhanced responsive handling
+        function handleResize() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('mainContent');
+            
+            if (window.innerWidth <= 768) {
+                sidebar.classList.add('mobile');
+                mainContent.classList.add('mobile');
+            } else {
+                sidebar.classList.remove('mobile');
+                mainContent.classList.remove('mobile');
+                sidebar.classList.remove('show');
+            }
+        }
+
+        // Performance optimization: Debounced resize handler
+        let resizeTimeout;
+        window.addEventListener('resize', function() {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(handleResize, 100);
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            loadSidebarState();
+            loadLanguage();
+            handleResize();
+            
+            // Remove loading class
+            setTimeout(() => {
+                document.body.classList.remove('loading');
+            }, 100);
+        });
+
+        // Service Worker registration for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(function(err) {
+                        console.log('ServiceWorker registration failed');
+                    });
+            });
+        }
+
+        // Enhanced error handling
+        window.addEventListener('error', function(event) {
+            console.error('Global error:', event.error);
+            showToast('An error occurred. Please try again.', 'error');
+        });
+
+        // Performance monitoring
+        window.addEventListener('load', function() {
+            if (window.performance && window.performance.timing) {
+                const loadTime = window.performance.timing.loadEventEnd - window.performance.timing.navigationStart;
+                console.log('Page load time:', loadTime + 'ms');
+                
+                // Show performance feedback for very slow loads
+                if (loadTime > 5000) {
+                    showToast('Page loaded slowly. Check your connection.', 'warning');
+                }
+            }
+        });
+
+        // Intersection Observer for lazy loading and animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe meditation cards for scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.meditation-card, .tip-card');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>

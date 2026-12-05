@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline Relaxation Library - Relixify</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-glass: rgba(255, 255, 255, 0.1);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            --gradient-secondary: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --border-radius: 0.75rem;
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 1.875rem;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-glass: rgba(0, 0, 0, 0.2);
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            --border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-md);
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border);
+            padding: var(--space-lg) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo h1 {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .search-bar {
+            position: relative;
+            min-width: 300px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: var(--space-sm) var(--space-md);
+            padding-left: 2.5rem;
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: var(--font-size-sm);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: var(--space-sm);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .btn {
+            padding: var(--space-sm) var(--space-lg);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: var(--space-2xl) 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: var(--space-2xl);
+        }
+
+        .page-title {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            font-size: var(--font-size-lg);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Emergency Calm Mode */
+        .emergency-calm {
+            position: fixed;
+            top: var(--space-lg);
+            right: var(--space-lg);
+            z-index: 1000;
+        }
+
+        .emergency-btn {
+            background: var(--error);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: var(--font-size-lg);
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            margin-bottom: var(--space-2xl);
+            padding: var(--space-lg);
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .filter-label {
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .filter-select {
+            padding: var(--space-sm);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: var(--font-size-sm);
+        }
+
+        /* Library Grid */
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .category-section {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: var(--space-xl);
+            border: 1px solid var(--border);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .category-icon {
+            font-size: var(--font-size-2xl);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-primary);
+            border-radius: var(--border-radius);
+        }
+
+        .category-title {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .category-description {
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .content-grid {
+            display: grid;
+            gap: var(--space-md);
+        }
+
+        .content-item {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            padding: var(--space-lg);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .content-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-sm);
+        }
+
+        .content-title {
+            font-size: var(--font-size-lg);
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .content-meta {
+            display: flex;
+            gap: var(--space-sm);
+            font-size: var(--font-size-xs);
+            color: var(--text-muted);
+        }
+
+        .offline-status {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--border-radius);
+            font-size: var(--font-size-xs);
+            font-weight: 500;
+        }
+
+        .offline-available {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .offline-download {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+
+        /* Progress Dashboard */
+        .progress-dashboard {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: var(--space-xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .progress-header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        .wellness-score {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .progress-item {
+            text-align: center;
+            padding: var(--space-lg);
+            background: var(--bg-primary);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border);
+        }
+
+        .progress-ring {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--space-md);
+            position: relative;
+        }
+
+        .progress-ring svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring circle {
+            fill: none;
+            stroke-width: 8;
+        }
+
+        .progress-ring .bg {
+            stroke: var(--border);
+        }
+
+        .progress-ring .progress {
+            stroke: var(--primary);
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-primary);
+            border-radius: var(--border-radius);
+            padding: var(--space-2xl);
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .modal-title {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: var(--font-size-xl);
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        /* Breathing Animation */
+        .breathing-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            margin: 0 auto;
+            animation: breathe 4s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--space-sm);
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-bar {
+                min-width: auto;
+            }
+
+            .library-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .progress-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* High contrast mode */
+        @media (prefers-contrast: high) {
+            :root {
+                --border: #000000;
+                --text-muted: #000000;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Emergency Calm Mode -->
+    <div class="emergency-calm">
+        <button class="emergency-btn" onclick="openEmergencyCalm()" aria-label="Emergency Calm Mode" title="Quick access to breathing exercises">
+            🆘
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <span style="font-size: var(--font-size-2xl);">📚</span>
+                    <div>
+                        <h1>Offline Library</h1>
+                        <p style="font-size: var(--font-size-xs); color: var(--text-muted);">Your Wellness Companion</p>
+                    </div>
+                </a>
+
+                <div class="header-controls">
+                    <div class="search-bar">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" class="search-input" placeholder="Search content, mood, or activity..." id="searchInput" oninput="searchContent()">
+                    </div>
+                    <button class="btn btn-secondary" onclick="toggleTheme()" aria-label="Toggle dark mode">
+                        <span id="themeIcon">🌙</span>
+                    </button>
+                    <button class="btn btn-primary" onclick="showDownloadManager()">
+                        <span>📥</span>
+                        Manage Downloads
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Offline Relaxation Library</h1>
+                <p class="page-subtitle">Your personal wellness companion that works even without internet. Download content, track progress, and maintain your mental health journey anywhere.</p>
+            </div>
+
+            <!-- Progress Dashboard -->
+            <div class="progress-dashboard">
+                <div class="progress-header">
+                    <h2>Your Wellness Journey</h2>
+                    <div class="wellness-score" id="wellnessScore">85</div>
+                    <p>Wellness Index Score</p>
+                </div>
+                <div class="progress-grid">
+                    <div class="progress-item">
+                        <div class="progress-ring">
+                            <svg>
+                                <circle class="bg" cx="40" cy="40" r="36"></circle>
+                                <circle class="progress" cx="40" cy="40" r="36" stroke-dasharray="226" stroke-dashoffset="45"></circle>
+                            </svg>
+                        </div>
+                        <h3>Offline Streak</h3>
+                        <p><span id="offlineStreak">7</span> days</p>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-ring">
+                            <svg>
+                                <circle class="bg" cx="40" cy="40" r="36"></circle>
+                                <circle class="progress" cx="40" cy="40" r="36" stroke-dasharray="226" stroke-dashoffset="113"></circle>
+                            </svg>
+                        </div>
+                        <h3>Content Completed</h3>
+                        <p><span id="contentCompleted">12</span>/20</p>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-ring">
+                            <svg>
+                                <circle class="bg" cx="40" cy="40" r="36"></circle>
+                                <circle class="progress" cx="40" cy="40" r="36" stroke-dasharray="226" stroke-dashoffset="68"></circle>
+                            </svg>
+                        </div>
+                        <h3>Badges Earned</h3>
+                        <p><span id="badgesEarned">5</span> achievements</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <div class="filter-group">
+                    <label class="filter-label">Mood</label>
+                    <select class="filter-select" id="moodFilter" onchange="filterContent()">
+                        <option value="">All Moods</option>
+                        <option value="anxious">Anxious</option>
+                        <option value="stressed">Stressed</option>
+                        <option value="sad">Sad</option>
+                        <option value="lonely">Lonely</option>
+                        <option value="energetic">Energetic</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Duration</label>
+                    <select class="filter-select" id="durationFilter" onchange="filterContent()">
+                        <option value="">Any Duration</option>
+                        <option value="short">Under 5 minutes</option>
+                        <option value="medium">5-15 minutes</option>
+                        <option value="long">15+ minutes</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Language</label>
+                    <select class="filter-select" id="languageFilter" onchange="filterContent()">
+                        <option value="">All Languages</option>
+                        <option value="english">English</option>
+                        <option value="hindi">हिंदी</option>
+                        <option value="tamil">தமிழ்</option>
+                        <option value="bengali">বাংলা</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Availability</label>
+                    <select class="filter-select" id="availabilityFilter" onchange="filterContent()">
+                        <option value="">All Content</option>
+                        <option value="offline">Available Offline</option>
+                        <option value="download">Ready to Download</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Library Grid -->
+            <div class="library-grid" id="libraryGrid">
+                <!-- Books & Guides -->
+                <div class="category-section" data-category="books">
+                    <div class="category-header">
+                        <div class="category-icon">📚</div>
+                        <div>
+                            <h2 class="category-title">Books & Guides</h2>
+                            <p class="category-description">Expert self-help guides and relaxation e-books</p>
+                        </div>
+                    </div>
+                    <div class="content-grid">
+                        <div class="content-item" data-mood="anxious" data-duration="medium" data-language="english" data-availability="offline">
+                            <div class="content-header">
+                                <div>
+                                    <h3 class="content-title">Anxiety Relief Guide</h3>
+                                    <div class="content-meta">
+                                        <span>📖 12 min read</span>
+                                        <span>⭐ 4.8</span>
+                                    </div>
+                                </div>
+                                <span class="offline-status offline-available">✅ Available Offline</span>
+                            </div>
+                            <p>Comprehensive guide to understanding and managing anxiety with practical techniques.</p>
+                        </div>
+                        <div class="content-item" data-mood="stressed" data-duration="short" data-language="hindi" data-availability="download">
+                            <div class="content-header">
+                                <div>
+                                    <h3 class="content-title">तनाव मुक्ति की राह</h3>
+                                    <div class="content-meta">
+                                        <span>📖 8 min read</span>
+                                        <span>⭐ 4.6</span>
+                                    </div>
+                                </div>
+                                <span class="offline-status offline-download">📥 Download</span>
+                            </div>
+                            <p>स्ट्रेस को कम करने के लिए प्राचीन और आधुनिक तकनीकों का संग्रह।</p>
+                        </div>
+                        <div class="content-item" data-mood="sad" data-duration="long" data-language="english" data-availability="offline">
+                            <div class="content-header">
+                                <div>
+                                    <h3 class="content-title">Building Resilience</h3>
+                                    <div class="content-meta">
+                                        <span>📖 20 min read</span>
+                                        <span>⭐ 4.9</span>
+                                    </div>
+                                </div>
+                                <span class="offline-status offline-available">✅ Available Offline</span>
+                            </div>
+                            <p>Learn to bounce back from setbacks and build emotional strength.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Relaxing Stories -->
+                <div class="category-section" data-category="stories">
+                    <div class="category-header">
+                        <div class="category-icon">🌙</div>
+                        <div>
+                            <h2 class="category-title">Relaxing Stories</h2>
+                            <p class="category-description">Calming bedtime stories and peaceful narratives</p>
+                        </div>
+                    </div>
+                    <div class="content-grid">
+                        <div class="content-item" data-mood="lonely" data-duration="medium" data-language="english" data-availability="offline">
+                            <div class="content-header">
+                                <div>
+                                    <h3 class="content-title">The Quiet Forest</h3>
+                                    <div class="content-meta">
+                                        <span>🎧 15 min</span>
+                                        <span>⭐ 4.7</span>
+                                    </div>
+                                </div>
+                                <span class="offline-status offline-available">✅ Available Offline</span>
+                            </div>
+                            <p>A peaceful journey through an enchanted forest with soothing nature sounds.</p>
+                        </div>
+                        <div class="content-item" data-mood="stressed" data-duration="short" data-language="tamil" data-availability="download">
+                            <div class="content-header">
+                                <div>
+                                    <h3 class="content-title">அமைதியான கடற்கரை</h3>
+                                    <div class="content-meta">
+                                        <span>🎧 10 min</span>
+                                        <span>⭐ 4.5</span>
+                                    </div>
+                                </div>
+                                <span class="offline-status offline-download">📥 Download</span>
+                            </div>
+                            <p>கடற்கரையின் அமைதியான அலைகளுடன் ஒரு மனதை அமைதிப்படுத்தும் கதை।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meditation & Audio -->
+                <div class="category-section" data-category="meditation">
+                    <div class="category-header">
+                        <div class="category-icon">🎧</div>
+                        <div>
+                            <h2 class="category-title">Meditation & Audio</h2>
+                            <p class="category-description">Guided meditations and ambient soundscapes</p>
+                        </div>
+                    </div>
+                    <div class="content-grid">
+                        <div class="content-item" data-mood="anxious" data-duration="short" data-language="english" data-availability="offline">
+                            <div class="content-header">
+                                <div>
+                                    <h3 class="content-title">5-Minute Breathing</h3>
+                                    <div class="content-meta">
+                                        <span>🧘 5 min</span>
+                                        <span>⭐ 4.9</span>
+                                    </div>
+                                </div>
+                                <span class="offline-status offline-available">✅ Available Offline</span>
+                            </div>
+                            <p>Quick breathing exercise for immediate anxiety relief.</p>
+                        </div>
+                        <div class="content-item" data-mood="stressed" data-duration="medium" data-language="hindi" data-availability="offline">
+                            <div class="content-header">
+                                <div>
+                                    <h3 class="content-title">प्राणायाम अभ्यास</h3>
+                                    <div class="content-meta">
+                                        <span>🧘 12 min</span>
+                                        <span>⭐ 4.8</span>
+                                    </div>
+                                </div>
+                                <span class="offline-status offline-available">✅ Available Offline</span>
+                            </div>
+                            <p>पारंपरिक प्राणायाम तकनीकों के साथ गहरी शांति का अनुभव करें।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Worksheets & Exercises -->
+                <div class="category-section" data-category="worksheets">
+                    <div class="category-header">
+                        <div class="category-icon">📝</div>
+                        <div>
+                            <h2 class="category-title">Worksheets & Exercises</h2>
+                            <p class="category-description">Interactive tools for self-reflection and growth</p>
+                        </div>
+                    </div>
+                    <div class="content-grid">
+                        <div class="content-item" data-mood="sad" data-duration="medium" data-language="english" data-availability="offline">
+                            <div class="content-header">
+                                <div>
+                                    <h3 class="content-title">Gratitude Journal</h3>
+                                    <div class="content-meta">
+                                        <span>✍️ 10 min</span>
+                                        <span>⭐ 4.7</span>
+                                    </div>
+                                </div>
+                                <span class="offline-status offline-available">✅ Available Offline</span>
+                            </div>
+                            <p>Daily gratitude practice to shift focus to positive aspects of life.</p>
+                        </div>
+                        <div class="content-item" data-mood="anxious" data-duration="long" data-language="bengali" data-availability="download">
+                            <div class="content-header">
+                                <div>
+                                    <h3 class="content-title">চিন্তা নিয়ন্ত্রণ</h3>
+                                    <div class="content-meta">
+                                        <span>✍️ 18 min</span>
+                                        <span>⭐ 4.6</span>
+                                    </div>
+                                </div>
+                                <span class="offline-status offline-download">📥 Download</span>
+                            </div>
+                            <p>নেতিবাচক চিন্তাভাবনা নিয়ন্ত্রণের জন্য CBT ভিত্তিক কার্যপত্র।</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Calm Tools -->
+                <div class="category-section" data-category="emergency">
+                    <div class="category-header">
+                        <div class="category-icon">🚑</div>
+                        <div>
+                            <h2 class="category-title">Emergency Calm Tools</h2>
+                            <p class="category-description">Immediate relief for crisis moments</p>
+                        </div>
+                    </div>
+                    <div class="content-grid">
+                        <div class="content-item" data-mood="anxious" data-duration="short" data-language="english" data-availability="offline">
+                            <div class="content-header">
+                                <div>
+                                    <h3 class="content-title">Panic Attack Helper</h3>
+                                    <div class="content-meta">
+                                        <span>🆘 2 min</span>
+                                        <span>⭐ 4.9</span>
+                                    </div>
+                                </div>
+                                <span class="offline-status offline-available">✅ Available Offline</span>
+                            </div>
+                            <p>Immediate grounding techniques for panic attacks and severe anxiety.</p>
+                        </div>
+                        <div class="content-item" data-mood="stressed" data-duration="short" data-language="hindi" data-availability="offline">
+                            <div class="content-header">
+                                <div>
+                                    <h3 class="content-title">तुरंत शांति</h3>
+                                    <div class="content-meta">
+                                        <span>🆘 3 min</span>
+                                        <span>⭐ 4.8</span>
+                                    </div>
+                                </div>
+                                <span class="offline-status offline-available">✅ Available Offline</span>
+                            </div>
+                            <p>तत्काल तनाव राहत के लिए श्वास और ग्राउंडिंग तकनीकें।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Emergency Calm Modal -->
+    <div id="emergencyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Emergency Calm Mode</h2>
+                <button class="close-btn" onclick="closeEmergencyCalm()">&times;</button>
+            </div>
+            <div style="text-align: center;">
+                <div class="breathing-circle"></div>
+                <h3 style="margin: var(--space-lg) 0;">Breathe with the circle</h3>
+                <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">Inhale as it grows, exhale as it shrinks</p>
+                <div style="display: flex; gap: var(--space-md); justify-content: center;">
+                    <button class="btn btn-primary" onclick="startGroundingExercise()">5-4-3-2-1 Grounding</button>
+                    <button class="btn btn-secondary" onclick="playCalmSound()">Play Calm Sounds</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Manager Modal -->
+    <div id="downloadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Download Manager</h2>
+                <button class="close-btn" onclick="closeDownloadManager()">&times;</button>
+            </div>
+            <div>
+                <div style="margin-bottom: var(--space-lg);">
+                    <h3>Storage Usage</h3>
+                    <p>Used: <span id="storageUsed">45 MB</span> / 100 MB available</p>
+                    <div style="width: 100%; height: 8px; background: var(--border); border-radius: 4px; margin-top: var(--space-sm);">
+                        <div style="width: 45%; height: 100%; background: var(--gradient-primary); border-radius: 4px;"></div>
+                    </div>
+                </div>
+                <div>
+                    <h3>Content Packs</h3>
+                    <div style="display: grid; gap: var(--space-md); margin-top: var(--space-md);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-md); background: var(--bg-secondary); border-radius: var(--border-radius);">
+                            <div>
+                                <h4>Sleep Pack</h4>
+                                <p style="font-size: var(--font-size-sm); color: var(--text-muted);">5 stories + 3 meditations</p>
+                            </div>
+                            <button class="btn btn-primary">Download</button>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-md); background: var(--bg-secondary); border-radius: var(--border-radius);">
+                            <div>
+                                <h4>Exam Stress Pack</h4>
+                                <p style="font-size: var(--font-size-sm); color: var(--text-muted);">3 guides + 4 exercises</p>
+                            </div>
+                            <button class="btn btn-primary">Download</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme management
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeIcon.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                document.getElementById('themeIcon').textContent = '☀️';
+            }
+        });
+
+        // Search functionality
+        function searchContent() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const contentItems = document.querySelectorAll('.content-item');
+            
+            contentItems.forEach(item => {
+                const title = item.querySelector('.content-title').textContent.toLowerCase();
+                const description = item.querySelector('p').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = searchTerm === '' ? 'block' : 'none';
+                }
+            });
+        }
+
+        // Filter functionality
+        function filterContent() {
+            const moodFilter = document.getElementById('moodFilter').value;
+            const durationFilter = document.getElementById('durationFilter').value;
+            const languageFilter = document.getElementById('languageFilter').value;
+            const availabilityFilter = document.getElementById('availabilityFilter').value;
+            
+            const contentItems = document.querySelectorAll('.content-item');
+            
+            contentItems.forEach(item => {
+                let show = true;
+                
+                if (moodFilter && item.getAttribute('data-mood') !== moodFilter) show = false;
+                if (durationFilter && item.getAttribute('data-duration') !== durationFilter) show = false;
+                if (languageFilter && item.getAttribute('data-language') !== languageFilter) show = false;
+                if (availabilityFilter && item.getAttribute('data-availability') !== availabilityFilter) show = false;
+                
+                item.style.display = show ? 'block' : 'none';
+            });
+        }
+
+        // Emergency calm mode
+        function openEmergencyCalm() {
+            document.getElementById('emergencyModal').style.display = 'block';
+        }
+
+        function closeEmergencyCalm() {
+            document.getElementById('emergencyModal').style.display = 'none';
+        }
+
+        // Download manager
+        function showDownloadManager() {
+            document.getElementById('downloadModal').style.display = 'block';
+        }
+
+        function closeDownloadManager() {
+            document.getElementById('downloadModal').style.display = 'none';
+        }
+
+        // Grounding exercise
+        function startGroundingExercise() {
+            alert('5 things you can see\n4 things you can touch\n3 things you can hear\n2 things you can smell\n1 thing you can taste');
+        }
+
+        // Play calm sounds
+        function playCalmSound() {
+            // In a real implementation, this would play actual audio
+            alert('Playing calming nature sounds...');
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    modal.style.display = 'none';
+                });
+            }
+        });
+
+        // PWA functionality
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js');
+        }
+
+        // Simulate progress updates
+        function updateProgress() {
+            const wellnessScore = Math.floor(Math.random() * 20) + 80;
+            const offlineStreak = Math.floor(Math.random() * 10) + 5;
+            const contentCompleted = Math.floor(Math.random() * 8) + 10;
+            const badgesEarned = Math.floor(Math.random() * 3) + 4;
+            
+            document.getElementById('wellnessScore').textContent = wellnessScore;
+            document.getElementById('offlineStreak').textContent = offlineStreak;
+            document.getElementById('contentCompleted').textContent = contentCompleted;
+            document.getElementById('badgesEarned').textContent = badgesEarned;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+        });
+    </script>
+</body>
+</html>

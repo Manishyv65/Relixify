@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relixify - Your AI Mental Wellness Companion</title>
+    <meta name="description" content="Transform your mental wellness journey with Relixify's AI-powered emotional support, personalized meditation, and mood-aware conversations.">
+    <meta name="keywords" content="mental health, AI therapy, meditation, emotional support, wellness app">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --accent: #06b6d4;
+            --background: #ffffff;
+            --surface: #f8fafc;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --aurora: linear-gradient(-45deg, #6366f1, #06b6d4, #8b5cf6, #ec4899);
+        }
+
+        [data-theme="dark"] {
+            --background: #0f172a;
+            --surface: #1e293b;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.5;
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* Enhanced animations with reduced spacing */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(180deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.9; }
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        @keyframes aurora {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: var(--primary); }
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(4); opacity: 0; }
+        }
+
+        @keyframes particle {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Floating particles background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: particle 8s linear infinite;
+            opacity: 0.3;
+        }
+
+        /* Compact header with reduced padding */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 20px var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .controls {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 0.6rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transform-style: preserve-3d;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+            transform: translateY(-2px);
+        }
+
+        /* Compact main content with reduced padding */
+        main {
+            margin-top: 65px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero {
+            padding: 2.5rem 1.5rem;
+            background: linear-gradient(135deg, var(--background) 0%, var(--surface) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--aurora);
+            background-size: 400% 400%;
+            animation: aurora 15s ease infinite;
+            opacity: 0.08;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .greeting {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            animation: slideInUp 0.8s ease;
+            text-align: left;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInUp 0.8s ease 0.2s both;
+            text-align: left;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            animation: slideInUp 0.8s ease 0.4s both;
+            text-align: left;
+            max-width: 600px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            animation: slideInUp 0.8s ease 0.6s both;
+        }
+
+        .hero-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin-top: 2rem;
+            animation: slideInUp 0.8s ease 0.8s both;
+        }
+
+        .hero-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .hero-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px var(--shadow);
+        }
+
+        .hero-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .hero-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Enhanced breathing circle with multiple rings */
+        .breathing-circle {
+            position: absolute;
+            top: 50%;
+            right: 10%;
+            transform: translateY(-50%);
+            width: 200px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .breathing-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            animation: breathe 4s ease-in-out infinite;
+        }
+
+        .breathing-ring:nth-child(1) {
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+            animation-delay: 0s;
+        }
+
+        .breathing-ring:nth-child(2) {
+            width: 80%;
+            height: 80%;
+            opacity: 0.5;
+            animation-delay: 0.5s;
+        }
+
+        .breathing-ring:nth-child(3) {
+            width: 60%;
+            height: 60%;
+            opacity: 0.7;
+            animation-delay: 1s;
+        }
+
+        .breathing-text {
+            position: absolute;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary);
+            z-index: 10;
+        }
+
+        /* Compact sections with reduced padding */
+        .section {
+            padding: 2.5rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: left;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            opacity: 0.08;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) rotateX(3deg) rotateY(3deg) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* How it works section with left alignment */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .step-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            text-align: left;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .step-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .step-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Trust section with animated counters starting from 0 */
+        .trust-section {
+            background: var(--surface);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Stories section with carousel */
+        .stories-carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stories-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .story-card {
+            min-width: 100%;
+            background: var(--surface);
+            padding: 2rem;
+            border: 1px solid var(--border);
+            text-align: left;
+        }
+
+        .story-text {
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .story-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .author-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        /* Resources section with left alignment */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .resource-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: left;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+        }
+
+        .resource-card:hover::before {
+            opacity: 0.08;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-12px) rotateX(5deg) rotateY(5deg) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-card > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .resource-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .resource-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        .resource-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .resource-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .resource-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Compact footer */
+        footer {
+            background: var(--surface);
+            padding: 2rem 1.5rem 1rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Enhanced chat panel */
+        .chat-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            animation: pulse 2s infinite;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(99, 102, 241, 0.4);
+        }
+
+        .chat-panel {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 350px;
+            height: 500px;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px var(--shadow);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 0.25rem;
+            transition: background 0.3s ease;
+        }
+
+        .chat-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            animation: slideInUp 0.3s ease;
+        }
+
+        .message.user {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 0.25rem;
+        }
+
+        .message.bot {
+            background: var(--surface);
+            color: var(--text);
+            align-self: flex-start;
+            border-bottom-left-radius: 0.25rem;
+            border: 1px solid var(--border);
+        }
+
+        .chat-input-container {
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            background: var(--surface);
+            color: var(--text);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary);
+        }
+
+        .chat-send {
+            padding: 0.75rem 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .chat-send:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        /* Toast notifications */
+        .toast {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: var(--success);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 1002;
+            animation: slideInRight 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .toast.error {
+            background: var(--error);
+        }
+
+        .toast.warning {
+            background: var(--warning);
+        }
+
+        /* Enhanced responsive design with better mobile optimization */
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 0.5rem 1rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+                text-align: center;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                text-align: center;
+            }
+
+            .greeting {
+                text-align: center;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+            }
+
+            .hero-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section {
+                padding: 2rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+                text-align: center;
+            }
+
+            .breathing-circle {
+                display: none;
+            }
+
+            .chat-panel {
+                width: calc(100vw - 2rem);
+                height: calc(100vh - 4rem);
+                bottom: 1rem;
+                right: 1rem;
+                left: 1rem;
+            }
+
+            .chat-toggle {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 55px;
+                height: 55px;
+                font-size: 1.3rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Accessibility improvements */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Focus styles for better accessibility */
+        .btn:focus,
+        .chat-input:focus,
+        .chat-send:focus,
+        .chat-close:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Loading states */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Enhanced 3D button effects */
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        /* Enhanced chat message 3D effects */
+        .chat-message {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .chat-message:hover {
+            transform: translateX(5px) scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Added 3D card tilt effect on mouse move */
+        .tilt-card {
+            transition: transform 0.2s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating particles background -->
+    <div class="particles" id="particles"></div>
+
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo" aria-label="Relixify Home">Relixify</a>
+            <nav role="navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How it Works</a></li>
+                    <li><a href="#stories">Stories</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+            </nav>
+            <div class="controls">
+                <button class="btn btn-secondary" onclick="toggleTheme()" aria-label="Toggle dark mode">
+                    <span id="theme-icon">🌙</span>
+                </button>
+                <button class="btn btn-secondary" onclick="toggleContrast()" aria-label="Toggle high contrast">
+                    <span>🎨</span>
+                </button>
+                <a href="index.html" class="btn btn-primary">Get Started</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-content">
+                <p class="greeting" id="greeting">Good morning! Ready to transform your day?</p>
+                <h1 id="hero-title">Your AI Mental Wellness Companion</h1>
+                <p>Experience personalized emotional support with our advanced AI that understands your feelings, provides tailored meditation sessions, and helps you build lasting mental wellness habits.</p>
+                
+                <div class="cta-buttons">
+                    <a href="index.html" class="btn btn-primary">Start Your Journey</a>
+                    <a href="#features" class="btn btn-secondary">Explore Features</a>
+                </div>
+
+                <div class="hero-cards">
+                    <div class="hero-card">
+                        <h3>🧠 Emotion-Aware Chat</h3>
+                        <p>AI that recognizes and responds to your emotional state with empathy and understanding.</p>
+                    </div>
+                    <div class="hero-card">
+                        <h3>🧘 Personalized Meditation</h3>
+                        <p>Custom meditation sessions tailored to your current mood and wellness goals.</p>
+                    </div>
+                    <div class="hero-card">
+                        <h3>🎵 Mood Music</h3>
+                        <p>Curated soundscapes and music that adapt to enhance your emotional well-being.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced breathing circle with multiple rings -->
+            <div class="breathing-circle" aria-hidden="true">
+                <div class="breathing-ring"></div>
+                <div class="breathing-ring"></div>
+                <div class="breathing-ring"></div>
+                <div class="breathing-text">Breathe</div>
+            </div>
+        </section>
+
+        <section id="features" class="section" aria-labelledby="features-title">
+            <h2 id="features-title" class="section-title">Powerful Features for Your Wellness Journey</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon" aria-hidden="true">🤖</span>
+                    <h3>AI Emotional Intelligence</h3>
+                    <p>Our advanced AI analyzes your text, voice tone, and patterns to provide contextually appropriate support and guidance tailored to your emotional state.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon" aria-hidden="true">📊</span>
+                    <h3>Mood Tracking & Analytics</h3>
+                    <p>Comprehensive mood tracking with beautiful visualizations and insights to help you understand your emotional patterns and progress over time.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon" aria-hidden="true">🎯</span>
+                    <h3>Personalized Recommendations</h3>
+                    <p>Receive tailored suggestions for activities, exercises, and content based on your preferences, goals, and current emotional needs.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon" aria-hidden="true">🌐</span>
+                    <h3>Community Support</h3>
+                    <p>Connect with a supportive community of individuals on similar wellness journeys, share experiences, and find encouragement in a safe space.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon" aria-hidden="true">🔒</span>
+                    <h3>Privacy & Security</h3>
+                    <p>Your mental health data is protected with end-to-end encryption and strict privacy controls. Your conversations remain completely confidential.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon" aria-hidden="true">📱</span>
+                    <h3>Cross-Platform Access</h3>
+                    <p>Access your wellness companion anywhere - web, mobile, or desktop. Your progress and preferences sync seamlessly across all devices.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="section" aria-labelledby="how-it-works-title">
+            <h2 id="how-it-works-title" class="section-title">How Relixify Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Share Your Feelings</h3>
+                    <p>Start a conversation with our AI companion. Share what's on your mind, your current mood, or any challenges you're facing.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>AI Analysis & Understanding</h3>
+                    <p>Our advanced AI analyzes your input using natural language processing and emotional intelligence to understand your needs.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Personalized Support</h3>
+                    <p>Receive tailored responses, coping strategies, meditation sessions, or resources specifically chosen for your situation.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Track Your Progress</h3>
+                    <p>Monitor your emotional wellness journey with insights, mood trends, and celebrate your growth over time.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust section with animated counters starting from 0 -->
+        <section class="section">
+            <div class="trust-section">
+                <h2 class="section-title">Trusted by Thousands Worldwide</h2>
+                <p>Join a growing community of individuals who have transformed their mental wellness journey with Relixify's AI-powered support.</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number" data-target="15000">0</span>
+                        <span class="stat-label">Active Users</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" data-target="50000">0</span>
+                        <span class="stat-label">Conversations</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" data-target="95">0</span>
+                        <span class="stat-label">% Satisfaction Rate</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" data-target="24">0</span>
+                        <span class="stat-label">Countries Served</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stories" class="section" aria-labelledby="stories-title">
+            <h2 id="stories-title" class="section-title">Real Stories, Real Impact</h2>
+            <div class="stories-carousel">
+                <div class="stories-container" id="storiesContainer">
+                    <div class="story-card">
+                        <p class="story-text">"Relixify helped me understand my anxiety patterns and gave me practical tools to manage them. The AI feels like talking to a caring friend who really gets it."</p>
+                        <div class="story-author">
+                            <div class="author-avatar">S</div>
+                            <div class="author-info">
+                                <h4>Sarah M.</h4>
+                                <p>Marketing Professional</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-card">
+                        <p class="story-text">"The personalized meditation sessions are incredible. It's like having a meditation teacher who knows exactly what I need based on my mood."</p>
+                        <div class="story-author">
+                            <div class="author-avatar">M</div>
+                            <div class="author-info">
+                                <h4>Michael R.</h4>
+                                <p>Software Engineer</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-card">
+                        <p class="story-text">"I was skeptical about AI therapy, but Relixify proved me wrong. It's been a game-changer for my mental health journey."</p>
+                        <div class="story-author">
+                            <div class="author-avatar">E</div>
+                            <div class="author-info">
+                                <h4>Emily L.</h4>
+                                <p>Teacher</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-dots">
+                    <span class="dot active" onclick="currentSlide(1)"></span>
+                    <span class="dot" onclick="currentSlide(2)"></span>
+                    <span class="dot" onclick="currentSlide(3)"></span>
+                </div>
+            </div>
+        </section>
+
+        <section id="resources" class="section" aria-labelledby="resources-title">
+            <h2 id="resources-title" class="section-title">Wellness Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card tilt-card">
+                    <span class="resource-icon" aria-hidden="true">📚</span>
+                    <h3>Mental Health Library</h3>
+                    <p>Access our comprehensive collection of articles, guides, and research on mental wellness topics.</p>
+                    <a href="#" class="resource-link">Explore Library →</a>
+                </div>
+                <div class="resource-card tilt-card">
+                    <span class="resource-icon" aria-hidden="true">🎧</span>
+                    <h3>Guided Meditations</h3>
+                    <p>Discover hundreds of guided meditation sessions for stress, anxiety, sleep, and personal growth.</p>
+                    <a href="#" class="resource-link">Start Meditating →</a>
+                </div>
+                <div class="resource-card tilt-card">
+                    <span class="resource-icon" aria-hidden="true">📝</span>
+                    <h3>Wellness Journal</h3>
+                    <p>Use our digital journaling tools with prompts and exercises designed by mental health professionals.</p>
+                    <a href="#" class="resource-link">Begin Journaling →</a>
+                </div>
+                <div class="resource-card tilt-card">
+                    <span class="resource-icon" aria-hidden="true">👥</span>
+                    <h3>Support Groups</h3>
+                    <p>Join moderated support groups focused on specific topics like anxiety, depression, or life transitions.</p>
+                    <a href="#" class="resource-link">Find Your Group →</a>
+                </div>
+                <div class="resource-card tilt-card">
+                    <span class="resource-icon" aria-hidden="true">🧠</span>
+                    <h3>AI Mood Tracker</h3>
+                    <p>Track your emotional patterns with our intelligent mood analysis that provides personalized insights and recommendations.</p>
+                    <a href="#" class="resource-link">Track Mood →</a>
+                </div>
+                <div class="resource-card tilt-card">
+                    <span class="resource-icon" aria-hidden="true">🎯</span>
+                    <h3>Wellness Challenges</h3>
+                    <p>Join 7, 14, or 30-day wellness challenges designed to build healthy habits and improve your mental well-being.</p>
+                    <a href="#" class="resource-link">Join Challenge →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Relixify</h3>
+                <p>Your AI-powered mental wellness companion, designed to support your emotional well-being with empathy and understanding.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Features</h3>
+                <ul>
+                    <li><a href="#">AI Chat Support</a></li>
+                    <li><a href="#">Mood Tracking</a></li>
+                    <li><a href="#">Meditation Library</a></li>
+                    <li><a href="#">Community</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Mental Health Articles</a></li>
+                    <li><a href="#">Crisis Resources</a></li>
+                    <li><a href="#">Professional Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Relixify. All rights reserved. Your mental wellness is our priority.</p>
+        </div>
+    </footer>
+
+    <!-- Enhanced chat panel -->
+    <button class="chat-toggle" onclick="toggleChat()" aria-label="Open chat">💬</button>
+    
+    <div class="chat-panel" id="chatPanel" role="dialog" aria-labelledby="chat-title" aria-hidden="true">
+        <div class="chat-header">
+            <h3 id="chat-title">Chat with Relixify AI</h3>
+            <button class="chat-close" onclick="toggleChat()" aria-label="Close chat">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <p>Hello! I'm your AI wellness companion. How are you feeling today? I'm here to listen and support you. 😊</p>
+            </div>
+        </div>
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Share what's on your mind..." aria-label="Chat message input">
+            <button class="chat-send" onclick="sendMessage()" aria-label="Send message">Send</button>
+        </div>
+    </div>
+
+    <script>
+        
+        // Theme and contrast management
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            
+            const themeIcon = document.getElementById('theme-icon');
+            themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+            
+            localStorage.setItem('theme', newTheme);
+            showToast(`Switched to ${newTheme} mode`);
+        }
+
+        function toggleContrast() {
+            document.body.classList.toggle('high-contrast');
+            const isHighContrast = document.body.classList.contains('high-contrast');
+            localStorage.setItem('highContrast', isHighContrast);
+            showToast(`High contrast ${isHighContrast ? 'enabled' : 'disabled'}`);
+        }
+
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        const duration = 2000; // 2 seconds
+                        const increment = target / (duration / 16); // 60fps
+                        let current = 0;
+                        
+                        const updateCounter = () => {
+                            if (current < target) {
+                                current += increment;
+                                counter.textContent = Math.floor(current).toLocaleString();
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.textContent = target.toLocaleString();
+                            }
+                        };
+                        
+                        updateCounter();
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            counters.forEach(counter => observer.observe(counter));
+        }
+
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Greeting based on time of day
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            const greetingElement = document.getElementById('greeting');
+            let greeting;
+            
+            if (hour < 12) {
+                greeting = "Good morning! Ready to transform your day?";
+            } else if (hour < 17) {
+                greeting = "Good afternoon! Let's enhance your wellness journey.";
+            } else {
+                greeting = "Good evening! Time to unwind and reflect.";
+            }
+            
+            greetingElement.textContent = greeting;
+        }
+
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.story-card');
+        const dots = document.querySelectorAll('.dot');
+
+        function showSlide(index) {
+            const container = document.getElementById('storiesContainer');
+            container.style.transform = `translateX(-${index * 100}%)`;
+            
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+            
+            currentSlideIndex = index;
+        }
+
+        function currentSlide(index) {
+            showSlide(index - 1);
+        }
+
+        function nextSlide() {
+            const nextIndex = (currentSlideIndex + 1) % slides.length;
+            showSlide(nextIndex);
+        }
+
+        // Auto-advance carousel
+        setInterval(nextSlide, 5000);
+
+        const chatResponses = {
+            greetings: [
+                "Hello! I'm here to support you. What's on your mind today?",
+                "Hi there! How are you feeling right now?",
+                "Welcome! I'm glad you're here. What would you like to talk about?"
+            ],
+            anxiety: [
+                "I understand you're feeling anxious. Let's try some breathing exercises together. Take a deep breath in for 4 counts, hold for 4, then exhale for 6.",
+                "Anxiety can be overwhelming. Remember, this feeling is temporary. What specific thoughts are causing you worry right now?",
+                "I hear that you're anxious. Would you like to try a quick grounding exercise? Name 5 things you can see around you."
+            ],
+            sad: [
+                "I'm sorry you're feeling sad. Your feelings are valid, and it's okay to not be okay sometimes. What's been weighing on your heart?",
+                "Sadness is a natural emotion. Would you like to talk about what's making you feel this way, or would you prefer some gentle coping strategies?",
+                "I can sense your sadness. Remember that you're not alone in this. What small thing could bring you a moment of comfort right now?"
+            ],
+            stress: [
+                "Stress can be really challenging. Let's work on this together. What's the main source of your stress right now?",
+                "I understand you're feeling stressed. Sometimes breaking things down into smaller steps can help. What's the most pressing thing on your mind?",
+                "Stress affects us all. Would you like to try a quick stress-relief technique, or do you want to talk through what's stressing you?"
+            ],
+            default: [
+                "Thank you for sharing that with me. Can you tell me more about how you're feeling?",
+                "I'm listening. Your thoughts and feelings matter. What else would you like to explore?",
+                "That sounds important to you. How is this affecting your daily life?",
+                "I appreciate you opening up. What support do you feel you need right now?"
+            ]
+        };
+
+        function getContextualResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+                return getRandomResponse('greetings');
+            } else if (lowerMessage.includes('anxious') || lowerMessage.includes('anxiety') || lowerMessage.includes('worried') || lowerMessage.includes('nervous')) {
+                return getRandomResponse('anxiety');
+            } else if (lowerMessage.includes('sad') || lowerMessage.includes('depressed') || lowerMessage.includes('down') || lowerMessage.includes('upset')) {
+                return getRandomResponse('sad');
+            } else if (lowerMessage.includes('stress') || lowerMessage.includes('overwhelmed') || lowerMessage.includes('pressure') || lowerMessage.includes('busy')) {
+                return getRandomResponse('stress');
+            } else {
+                return getRandomResponse('default');
+            }
+        }
+
+        function getRandomResponse(category) {
+            const responses = chatResponses[category];
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        function toggleChat() {
+            const chatPanel = document.getElementById('chatPanel');
+            const isVisible = chatPanel.style.display === 'flex';
+            
+            chatPanel.style.display = isVisible ? 'none' : 'flex';
+            chatPanel.setAttribute('aria-hidden', isVisible);
+            
+            if (!isVisible) {
+                document.getElementById('chatInput').focus();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user';
+            userMessage.innerHTML = `<p>${message}</p>`;
+            messagesContainer.appendChild(userMessage);
+            
+            // Clear input
+            input.value = '';
+            
+            // Simulate typing delay
+            setTimeout(() => {
+                const botMessage = document.createElement('div');
+                botMessage.className = 'message bot';
+                botMessage.innerHTML = `<p>${getContextualResponse(message)}</p>`;
+                messagesContainer.appendChild(botMessage);
+                
+                // Scroll to bottom
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+            
+            // Scroll to bottom
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.feature-card, .step-card, .resource-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 100);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            reveals.forEach(reveal => {
+                reveal.style.opacity = '0';
+                reveal.style.transform = 'translateY(30px)';
+                reveal.style.transition = 'all 0.6s ease';
+                observer.observe(reveal);
+            });
+        }
+
+        // Enter key support for chat
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load saved preferences
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                document.getElementById('theme-icon').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+            }
+            
+            const savedContrast = localStorage.getItem('highContrast');
+            if (savedContrast === 'true') {
+                document.body.classList.add('high-contrast');
+            }
+            
+            // Initialize features
+            updateGreeting();
+            createParticles();
+            animateCounters();
+            revealOnScroll();
+            
+            // Show welcome message
+            setTimeout(() => {
+                showToast('Welcome to Relixify! Your wellness journey starts here.');
+            }, 1000);
+
+            function addTiltEffect() {
+                const tiltCards = document.querySelectorAll('.tilt-card, .feature-card, .story-card');
+                
+                tiltCards.forEach(card => {
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        
+                        const centerX = rect.width / 2;
+                        const centerY = rect.height / 2;
+                        
+                        const rotateX = (y - centerY) / centerY * -10;
+                        const rotateY = (x - centerX) / centerX * 10;
+                        
+                        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+                    });
+                    
+                    card.addEventListener('mouseleave', () => {
+                        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+                    });
+                });
+            }
+
+            function addRippleEffect() {
+                const buttons = document.querySelectorAll('.btn, .resource-link');
+                
+                buttons.forEach(button => {
+                    button.addEventListener('click', function(e) {
+                        const ripple = document.createElement('span');
+                        const rect = this.getBoundingClientRect();
+                        const size = Math.max(rect.width, rect.height);
+                        const x = e.clientX - rect.left - size / 2;
+                        const y = e.clientY - rect.top - size / 2;
+                        
+                        ripple.style.cssText = `
+                            position: absolute;
+                            width: ${size}px;
+                            height: ${size}px;
+                            left: ${x}px;
+                            top: ${y}px;
+                            background: rgba(255, 255, 255, 0.3);
+                            border-radius: 50%;
+                            transform: scale(0);
+                            animation: ripple 0.6s ease-out;
+                            pointer-events: none;
+                        `;
+                        
+                        this.style.position = 'relative';
+                        this.style.overflow = 'hidden';
+                        this.appendChild(ripple);
+                        
+                        setTimeout(() => ripple.remove(), 600);
+                    });
+                });
+            }
+
+            const rippleStyle = document.createElement('style');
+            rippleStyle.textContent = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(2);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(rippleStyle);
+
+            // Initialize all enhanced effects
+            addTiltEffect();
+            addRippleEffect();
+        });
+
+        let scrollTimeout;
+        window.addEventListener('scroll', function() {
+            if (scrollTimeout) {
+                clearTimeout(scrollTimeout);
+            }
+            scrollTimeout = setTimeout(function() {
+                // Handle scroll-based animations here if needed
+            }, 10);
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const chatPanel = document.getElementById('chatPanel');
+                if (chatPanel.style.display === 'flex') {
+                    toggleChat();
+                }
+            }
+        });
+
+        window.addEventListener('error', function(e) {
+            console.error('Application error:', e.error);
+            showToast('Something went wrong. Please refresh the page.', 'error');
+        });
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(function(err) {
+                        console.log('ServiceWorker registration failed');
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

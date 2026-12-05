@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal - Relixify</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Added comprehensive CSS for journal page with shared styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --success-color: #4ade80;
+            --warning-color: #fbbf24;
+            --error-color: #ef4444;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #e2e8f0;
+            --border-color: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            --gradient-accent: linear-gradient(135deg, var(--accent-color), var(--primary-color));
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+        }
+
+        [data-theme="dark"] {
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --bg-primary: #111827;
+            --bg-secondary: #1f2937;
+            --bg-tertiary: #374151;
+            --border-color: #4b5563;
+            --glass-bg: rgba(0, 0, 0, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .toggle-btn {
+            background: var(--gradient-primary);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-md);
+        }
+
+        .toggle-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .toggle-icon {
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-btn.active .toggle-icon {
+            transform: rotate(90deg);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle, .profile-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+        }
+
+        .theme-toggle:hover, .profile-btn:hover {
+            background: var(--bg-tertiary);
+            transform: translateY(-2px);
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 80px;
+            width: 280px;
+            height: calc(100vh - 80px);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--glass-border);
+            padding: 2rem 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        .sidebar.hidden {
+            transform: translateX(-100%);
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0 1rem;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--gradient-primary);
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            margin-top: 80px;
+            padding: 2rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            min-height: calc(100vh - 80px);
+        }
+
+        .main-content.expanded {
+            margin-left: 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Journal Specific Styles */
+        .journal-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+
+        .journal-main {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .journal-toolbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .toolbar-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .new-entry-btn {
+            background: var(--gradient-primary);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .new-entry-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .search-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            width: 250px;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .filter-dropdown {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-dropdown:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* Journal Editor */
+        .journal-editor {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            display: none;
+        }
+
+        .journal-editor.active {
+            display: block;
+        }
+
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .entry-date {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .save-btn, .cancel-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .save-btn {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .cancel-btn {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .save-btn:hover, .cancel-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .entry-title {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            width: 100%;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .entry-title:focus {
+            outline: none;
+            border-bottom-color: var(--primary-color);
+        }
+
+        .entry-content {
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            width: 100%;
+            min-height: 300px;
+            resize: vertical;
+            font-family: inherit;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .entry-content:focus {
+            outline: none;
+        }
+
+        .mood-selector {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .mood-option {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mood-option:hover, .mood-option.selected {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Journal Entries List */
+        .journal-entries {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .journal-entry {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .journal-entry:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .entry-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .entry-date-small {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .entry-mood {
+            background: var(--bg-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .entry-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .entry-title-small {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .entry-preview {
+            color: var(--text-secondary);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Journal Sidebar */
+        .journal-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .mood-chart {
+            height: 120px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            padding: 1rem;
+            gap: 0.5rem;
+        }
+
+        .mood-bar {
+            background: var(--gradient-primary);
+            border-radius: 4px 4px 0 0;
+            min-width: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .mood-bar:hover {
+            opacity: 0.8;
+        }
+
+        .tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: var(--bg-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .journal-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .journal-sidebar {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .sidebar {
+                width: 100%;
+                transform: translateX(-100%);
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .journal-toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .toolbar-left {
+                justify-content: center;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .journal-sidebar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content {
+                gap: 0.5rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .journal-editor {
+                padding: 1rem;
+            }
+
+            .entry-title {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <button class="toggle-btn" id="sidebarToggle">
+                    <i class="fas fa-ellipsis-h toggle-icon"></i>
+                </button>
+                <div class="logo">Relixify</div>
+            </div>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="profile-btn" id="profileBtn">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="mood.html" class="nav-link">
+                    <i class="fas fa-smile"></i>
+                    <span>Mood Tracker</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="meditation.html" class="nav-link">
+                    <i class="fas fa-leaf"></i>
+                    <span>Meditation</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="ai-therapy.html" class="nav-link">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Therapy</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="journal.html" class="nav-link active">
+                    <i class="fas fa-book"></i>
+                    <span>Journal</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="games.html" class="nav-link">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Mind Games</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="progress.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Progress</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="community.html" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>Community</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="settings.html" class="nav-link">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="offline-content.html" class="nav-link">
+                    <i class="fas fa-download"></i>
+                    <span>Offline Access</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="appointment.html" class="nav-link">
+                    <i class="fas fa-calendar"></i>
+                    <span>Book Appointment</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="page-header fade-in-up">
+            <h1 class="page-title">Personal Journal</h1>
+            <p class="page-subtitle">Capture your thoughts, feelings, and experiences in your private digital journal</p>
+        </div>
+
+        <div class="journal-container">
+            <div class="journal-main">
+                <!-- Toolbar -->
+                <div class="journal-toolbar fade-in-up">
+                    <div class="toolbar-left">
+                        <button class="new-entry-btn" id="newEntryBtn">
+                            <i class="fas fa-plus"></i>
+                            <span>New Entry</span>
+                        </button>
+                        <input type="text" class="search-box" id="searchBox" placeholder="Search entries...">
+                    </div>
+                    <select class="filter-dropdown" id="filterDropdown">
+                        <option value="all">All Entries</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="happy">Happy Mood</option>
+                        <option value="sad">Sad Mood</option>
+                        <option value="neutral">Neutral Mood</option>
+                    </select>
+                </div>
+
+                <!-- Journal Editor -->
+                <div class="journal-editor" id="journalEditor">
+                    <div class="editor-header">
+                        <div class="entry-date" id="entryDate">Today, December 19, 2024</div>
+                        <div class="editor-actions">
+                            <button class="save-btn" id="saveBtn">Save</button>
+                            <button class="cancel-btn" id="cancelBtn">Cancel</button>
+                        </div>
+                    </div>
+                    <input type="text" class="entry-title" id="entryTitle" placeholder="Give your entry a title...">
+                    <textarea class="entry-content" id="entryContent" placeholder="What's on your mind today? Share your thoughts, feelings, experiences, or anything you'd like to remember..."></textarea>
+                    <div class="mood-selector">
+                        <div class="mood-option" data-mood="happy">
+                            <i class="fas fa-smile"></i>
+                            <span>Happy</span>
+                        </div>
+                        <div class="mood-option" data-mood="sad">
+                            <i class="fas fa-frown"></i>
+                            <span>Sad</span>
+                        </div>
+                        <div class="mood-option" data-mood="neutral">
+                            <i class="fas fa-meh"></i>
+                            <span>Neutral</span>
+                        </div>
+                        <div class="mood-option" data-mood="excited">
+                            <i class="fas fa-grin-stars"></i>
+                            <span>Excited</span>
+                        </div>
+                        <div class="mood-option" data-mood="anxious">
+                            <i class="fas fa-tired"></i>
+                            <span>Anxious</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Journal Entries -->
+                <div class="journal-entries" id="journalEntries">
+                    <div class="journal-entry fade-in-up" data-entry-id="1">
+                        <div class="entry-header">
+                            <div class="entry-meta">
+                                <div class="entry-date-small">December 18, 2024</div>
+                                <div class="entry-mood">😊 Happy</div>
+                            </div>
+                            <div class="entry-actions">
+                                <button class="action-btn" onclick="editEntry(1)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="action-btn" onclick="deleteEntry(1)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="entry-title-small">A Great Day at Work</div>
+                        <div class="entry-preview">Today was an amazing day! I finally completed the project I've been working on for weeks. The presentation went really well, and my team was so supportive. I feel accomplished and grateful for the opportunity to work with such wonderful people...</div>
+                    </div>
+
+                    <div class="journal-entry fade-in-up" data-entry-id="2">
+                        <div class="entry-header">
+                            <div class="entry-meta">
+                                <div class="entry-date-small">December 17, 2024</div>
+                                <div class="entry-mood">😐 Neutral</div>
+                            </div>
+                            <div class="entry-actions">
+                                <button class="action-btn" onclick="editEntry(2)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="action-btn" onclick="deleteEntry(2)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="entry-title-small">Quiet Sunday Reflections</div>
+                        <div class="entry-preview">Spent most of the day at home, reading and relaxing. Sometimes these quiet days are exactly what I need to recharge. I've been thinking about my goals for next year and what changes I want to make in my life...</div>
+                    </div>
+
+                    <div class="journal-entry fade-in-up" data-entry-id="3">
+                        <div class="entry-header">
+                            <div class="entry-meta">
+                                <div class="entry-date-small">December 16, 2024</div>
+                                <div class="entry-mood">😟 Anxious</div>
+                            </div>
+                            <div class="entry-actions">
+                                <button class="action-btn" onclick="editEntry(3)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="action-btn" onclick="deleteEntry(3)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="entry-title-small">Dealing with Uncertainty</div>
+                        <div class="entry-preview">Feeling a bit overwhelmed with all the changes happening at work. There's talk of restructuring, and I'm not sure how it will affect my role. I know I need to focus on what I can control, but it's hard not to worry...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="journal-sidebar">
+                <div class="sidebar-card fade-in-up">
+                    <div class="card-title">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Journal Stats</span>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">47</div>
+                            <div class="stat-label">Total Entries</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">This Month</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">This Week</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">156</div>
+                            <div class="stat-label">Day Streak</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card fade-in-up">
+                    <div class="card-title">
+                        <i class="fas fa-heart"></i>
+                        <span>Mood Trends</span>
+                    </div>
+                    <div class="mood-chart">
+                        <div class="mood-bar" style="height: 60%;" title="Mon"></div>
+                        <div class="mood-bar" style="height: 80%;" title="Tue"></div>
+                        <div class="mood-bar" style="height: 45%;" title="Wed"></div>
+                        <div class="mood-bar" style="height: 90%;" title="Thu"></div>
+                        <div class="mood-bar" style="height: 70%;" title="Fri"></div>
+                        <div class="mood-bar" style="height: 85%;" title="Sat"></div>
+                        <div class="mood-bar" style="height: 65%;" title="Sun"></div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card fade-in-up">
+                    <div class="card-title">
+                        <i class="fas fa-tags"></i>
+                        <span>Popular Tags</span>
+                    </div>
+                    <div class="tags-list">
+                        <div class="tag">work</div>
+                        <div class="tag">family</div>
+                        <div class="tag">goals</div>
+                        <div class="tag">gratitude</div>
+                        <div class="tag">health</div>
+                        <div class="tag">travel</div>
+                        <div class="tag">learning</div>
+                        <div class="tag">reflection</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Theme Management
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        body.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            const icon = themeToggle.querySelector('i');
+            icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        // Sidebar Toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+        const toggleIcon = document.querySelector('.toggle-icon');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('hidden');
+            mainContent.classList.toggle('expanded');
+            sidebarToggle.classList.toggle('active');
+            
+            // Update icon
+            if (sidebar.classList.contains('hidden')) {
+                toggleIcon.className = 'fas fa-times toggle-icon';
+            } else {
+                toggleIcon.className = 'fas fa-ellipsis-h toggle-icon';
+            }
+        });
+
+        // Journal Functionality
+        const newEntryBtn = document.getElementById('newEntryBtn');
+        const journalEditor = document.getElementById('journalEditor');
+        const saveBtn = document.getElementById('saveBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const entryTitle = document.getElementById('entryTitle');
+        const entryContent = document.getElementById('entryContent');
+        const searchBox = document.getElementById('searchBox');
+        const filterDropdown = document.getElementById('filterDropdown');
+        const journalEntries = document.getElementById('journalEntries');
+
+        let currentEditingId = null;
+        let entries = JSON.parse(localStorage.getItem('journalEntries')) || [];
+
+        // New Entry
+        newEntryBtn.addEventListener('click', () => {
+            showEditor();
+            clearEditor();
+            currentEditingId = null;
+        });
+
+        // Save Entry
+        saveBtn.addEventListener('click', () => {
+            saveEntry();
+        });
+
+        // Cancel Edit
+        cancelBtn.addEventListener('click', () => {
+            hideEditor();
+            clearEditor();
+            currentEditingId = null;
+        });
+
+        // Mood Selection
+        const moodOptions = document.querySelectorAll('.mood-option');
+        let selectedMood = null;
+
+        moodOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                moodOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                selectedMood = option.dataset.mood;
+            });
+        });
+
+        // Search and Filter
+        searchBox.addEventListener('input', filterEntries);
+        filterDropdown.addEventListener('change', filterEntries);
+
+        function showEditor() {
+            journalEditor.classList.add('active');
+            entryTitle.focus();
+            updateEntryDate();
+        }
+
+        function hideEditor() {
+            journalEditor.classList.remove('active');
+        }
+
+        function clearEditor() {
+            entryTitle.value = '';
+            entryContent.value = '';
+            moodOptions.forEach(opt => opt.classList.remove('selected'));
+            selectedMood = null;
+        }
+
+        function updateEntryDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            document.getElementById('entryDate').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        function saveEntry() {
+            const title = entryTitle.value.trim();
+            const content = entryContent.value.trim();
+            
+            if (!title || !content) {
+                alert('Please fill in both title and content');
+                return;
+            }
+
+            const entry = {
+                id: currentEditingId || Date.now(),
+                title: title,
+                content: content,
+                mood: selectedMood || 'neutral',
+                date: new Date().toISOString(),
+                preview: content.substring(0, 150) + (content.length > 150 ? '...' : '')
+            };
+
+            if (currentEditingId) {
+                // Update existing entry
+                const index = entries.findIndex(e => e.id === currentEditingId);
+                if (index !== -1) {
+                    entries[index] = entry;
+                }
+            } else {
+                // Add new entry
+                entries.unshift(entry);
+            }
+
+            localStorage.setItem('journalEntries', JSON.stringify(entries));
+            renderEntries();
+            hideEditor();
+            clearEditor();
+            currentEditingId = null;
+        }
+
+        function editEntry(id) {
+            const entry = entries.find(e => e.id === id);
+            if (entry) {
+                showEditor();
+                entryTitle.value = entry.title;
+                entryContent.value = entry.content;
+                
+                // Select mood
+                moodOptions.forEach(opt => opt.classList.remove('selected'));
+                const moodOption = document.querySelector(`[data-mood="${entry.mood}"]`);
+                if (moodOption) {
+                    moodOption.classList.add('selected');
+                    selectedMood = entry.mood;
+                }
+                
+                currentEditingId = id;
+            }
+        }
+
+        function deleteEntry(id) {
+            if (confirm('Are you sure you want to delete this entry?')) {
+                entries = entries.filter(e => e.id !== id);
+                localStorage.setItem('journalEntries', JSON.stringify(entries));
+                renderEntries();
+            }
+        }
+
+        function renderEntries() {
+            const container = journalEntries;
+            container.innerHTML = '';
+
+            entries.forEach(entry => {
+                const entryElement = createEntryElement(entry);
+                container.appendChild(entryElement);
+            });
+        }
+
+        function createEntryElement(entry) {
+            const div = document.createElement('div');
+            div.className = 'journal-entry fade-in-up';
+            div.dataset.entryId = entry.id;
+            
+            const date = new Date(entry.date);
+            const formattedDate = date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            const moodEmojis = {
+                happy: '😊',
+                sad: '😢',
+                neutral: '😐',
+                excited: '🤩',
+                anxious: '😟'
+            };
+
+            div.innerHTML = `
+                <div class="entry-header">
+                    <div class="entry-meta">
+                        <div class="entry-date-small">${formattedDate}</div>
+                        <div class="entry-mood">${moodEmojis[entry.mood] || '😐'} ${entry.mood.charAt(0).toUpperCase() + entry.mood.slice(1)}</div>
+                    </div>
+                    <div class="entry-actions">
+                        <button class="action-btn" onclick="editEntry(${entry.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn" onclick="deleteEntry(${entry.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="entry-title-small">${entry.title}</div>
+                <div class="entry-preview">${entry.preview}</div>
+            `;
+
+            return div;
+        }
+
+        function filterEntries() {
+            const searchTerm = searchBox.value.toLowerCase();
+            const filterValue = filterDropdown.value;
+            
+            let filteredEntries = entries;
+
+            // Apply search filter
+            if (searchTerm) {
+                filteredEntries = filteredEntries.filter(entry => 
+                    entry.title.toLowerCase().includes(searchTerm) ||
+                    entry.content.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            // Apply date/mood filter
+            if (filterValue !== 'all') {
+                const now = new Date();
+                
+                filteredEntries = filteredEntries.filter(entry => {
+                    const entryDate = new Date(entry.date);
+                    
+                    switch (filterValue) {
+                        case 'today':
+                            return entryDate.toDateString() === now.toDateString();
+                        case 'week':
+                            const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+                            return entryDate >= weekAgo;
+                        case 'month':
+                            return entryDate.getMonth() === now.getMonth() && 
+                                   entryDate.getFullYear() === now.getFullYear();
+                        case 'happy':
+                        case 'sad':
+                        case 'neutral':
+                            return entry.mood === filterValue;
+                        default:
+                            return true;
+                    }
+                });
+            }
+
+            // Render filtered entries
+            const container = journalEntries;
+            container.innerHTML = '';
+            
+            filteredEntries.forEach(entry => {
+                const entryElement = createEntryElement(entry);
+                container.appendChild(entryElement);
+            });
+        }
+
+        // Mobile responsiveness
+        function handleResize() {
+            if (window.innerWidth <= 768) {
+                sidebar.classList.add('mobile');
+            } else {
+                sidebar.classList.remove('mobile');
+            }
+        }
+
+        window.addEventListener('resize', handleResize);
+        handleResize();
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderEntries();
+            
+            // Add fade-in animation to elements
+            const elements = document.querySelectorAll('.fade-in-up');
+            elements.forEach((el, index) => {
+                el.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // Auto-save draft functionality
+        let autoSaveTimer;
+        
+        function autoSave() {
+            const title = entryTitle.value.trim();
+            const content = entryContent.value.trim();
+            
+            if (title || content) {
+                const draft = {
+                    title: title,
+                    content: content,
+                    mood: selectedMood,
+                    timestamp: Date.now()
+                };
+                localStorage.setItem('journalDraft', JSON.stringify(draft));
+            }
+        }
+
+        entryTitle.addEventListener('input', () => {
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(autoSave, 1000);
+        });
+
+        entryContent.addEventListener('input', () => {
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(autoSave, 1000);
+        });
+
+        // Load draft on page load
+        function loadDraft() {
+            const draft = localStorage.getItem('journalDraft');
+            if (draft) {
+                const parsedDraft = JSON.parse(draft);
+                // Only load if draft is less than 24 hours old
+                if (Date.now() - parsedDraft.timestamp < 24 * 60 * 60 * 1000) {
+                    if (confirm('You have an unsaved draft. Would you like to continue editing it?')) {
+                        showEditor();
+                        entryTitle.value = parsedDraft.title || '';
+                        entryContent.value = parsedDraft.content || '';
+                        if (parsedDraft.mood) {
+                            const moodOption = document.querySelector(`[data-mood="${parsedDraft.mood}"]`);
+                            if (moodOption) {
+                                moodOption.classList.add('selected');
+                                selectedMood = parsedDraft.mood;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Clear draft when entry is saved
+        const originalSaveEntry = saveEntry;
+        saveEntry = function() {
+            originalSaveEntry();
+            localStorage.removeItem('journalDraft');
+        };
+
+        // Load draft after page loads
+        setTimeout(loadDraft, 500);
+    </script>
+</body>
+</html>

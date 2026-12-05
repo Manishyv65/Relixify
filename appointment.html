@@ -1,0 +1,1646 @@
+<!-- Adding comprehensive world-class appointment system with enhanced features -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - Relixify Mental Health Platform</title>
+    <meta name="description" content="Book appointments with verified mental health professionals. Choose from free intern sessions or premium professional consultations.">
+    
+    <!-- Performance optimizations -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="index.html" as="document">
+    
+    <!-- Enhanced fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Enhanced CSS with world-class features */
+        :root {
+            /* Light theme (default) */
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --bg: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --bg-glass: rgba(255, 255, 255, 0.1);
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-glass: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --backdrop-blur: blur(20px);
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-premium: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+        }
+
+        [data-theme="dark"] {
+            --primary: #818cf8;
+            --primary-light: #a5b4fc;
+            --primary-dark: #6366f1;
+            --secondary: #22d3ee;
+            --success: #34d399;
+            --warning: #fbbf24;
+            --error: #f87171;
+            --bg: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: rgba(30, 41, 59, 0.8);
+            --bg-glass: rgba(255, 255, 255, 0.05);
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-glass: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Enhanced base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+            z-index: -1;
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Enhanced container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-2xl);
+            min-height: 100vh;
+        }
+
+        /* Enhanced header */
+        .header {
+            text-align: center;
+            margin-bottom: var(--space-2xl);
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-md);
+        }
+
+        .header p {
+            font-size: var(--font-size-lg);
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto var(--space-lg);
+        }
+
+        /* Back button */
+        .back-btn {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-card);
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Enhanced service toggle */
+        .service-toggle-bar {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-2xl);
+            background: var(--bg-card);
+            padding: var(--space-sm);
+            border-radius: 20px;
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .service-toggle {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: var(--space-md) var(--space-lg);
+            background: transparent;
+            border: none;
+            border-radius: var(--border-radius);
+            color: var(--text-muted);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            min-width: 180px;
+            justify-content: center;
+        }
+
+        .service-toggle:hover {
+            background: var(--bg-glass);
+            color: var(--text);
+            transform: translateY(-2px);
+        }
+
+        .service-toggle.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .service-toggle.urgent-toggle {
+            background: var(--error) !important;
+            color: white !important;
+            animation: pulse 2s infinite;
+        }
+
+        .service-toggle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+
+        .service-toggle:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .service-icon {
+            font-size: var(--font-size-lg);
+        }
+
+        /* Enhanced filters section */
+        .filters-section {
+            margin-bottom: var(--space-2xl);
+            padding: var(--space-xl);
+            background: var(--bg-card);
+            border-radius: 20px;
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--border);
+        }
+
+        .filters-section h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            margin-bottom: var(--space-lg);
+            text-align: center;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: var(--space-sm);
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: var(--space-md);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            background: var(--bg-card);
+            color: var(--text);
+            font-size: var(--font-size-base);
+            transition: all 0.3s ease;
+        }
+
+        .filter-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Enhanced professionals grid */
+        .professionals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .professional-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: var(--space-2xl);
+            border: 1px solid var(--border);
+            backdrop-filter: var(--backdrop-blur);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .professional-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-glass);
+            border-color: var(--primary);
+        }
+
+        .professional-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .professional-card.premium::before {
+            background: var(--gradient-premium);
+        }
+
+        /* Price ribbon for free sessions */
+        .price-ribbon {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--success);
+            color: white;
+            padding: var(--space-xs) var(--space-xl);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            transform: rotate(45deg);
+            box-shadow: var(--shadow);
+        }
+
+        /* Professional header */
+        .professional-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .professional-avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: white;
+            position: relative;
+        }
+
+        .professional-avatar::after {
+            content: '✓';
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            width: 24px;
+            height: 24px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: white;
+            border: 2px solid var(--bg);
+        }
+
+        .professional-info h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .specialization {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: var(--space-xs);
+        }
+
+        .experience {
+            color: var(--text-muted);
+            font-size: var(--font-size-sm);
+        }
+
+        /* Professional badges */
+        .professional-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: 20px;
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+        }
+
+        .badge.verified {
+            background: var(--success);
+            color: white;
+        }
+
+        .badge.top-rated {
+            background: var(--warning);
+            color: white;
+        }
+
+        .badge.available {
+            background: var(--primary);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        .badge.intern-doctor {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* Professional rating */
+        .professional-rating {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+        }
+
+        .stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .star {
+            color: var(--warning);
+            font-size: var(--font-size-lg);
+        }
+
+        .rating-text {
+            color: var(--text-muted);
+            font-size: var(--font-size-sm);
+        }
+
+        /* Professional details */
+        .professional-details {
+            margin-bottom: var(--space-lg);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .detail-value {
+            font-weight: 600;
+        }
+
+        /* Professional bio */
+        .professional-bio {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: var(--space-lg);
+            font-size: var(--font-size-sm);
+        }
+
+        /* Pricing */
+        .pricing {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+        }
+
+        .price {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .price.free {
+            color: var(--success);
+        }
+
+        /* Professional actions */
+        .professional-actions {
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: var(--space-md) var(--space-lg);
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+        }
+
+        /* Enhanced trust indicators */
+        .trust-indicators {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-lg);
+            margin-bottom: var(--space-2xl);
+            padding: var(--space-2xl);
+            background: var(--bg-card);
+            border-radius: 20px;
+            backdrop-filter: var(--backdrop-blur);
+            border: 1px solid var(--border);
+        }
+
+        .trust-indicator {
+            text-align: center;
+            padding: var(--space-lg);
+            border-radius: var(--border-radius);
+            background: var(--bg);
+            transition: all 0.3s ease;
+        }
+
+        .trust-indicator:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .trust-number {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+        }
+
+        .trust-text {
+            color: var(--text-muted);
+            font-size: var(--font-size-sm);
+        }
+
+        /* Enhanced modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-lg);
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            backdrop-filter: var(--backdrop-blur);
+            border-radius: 24px;
+            padding: var(--space-2xl);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: var(--font-size-2xl);
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: var(--space-sm);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: var(--bg-secondary);
+            color: var(--text);
+        }
+
+        /* Form styles */
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-sm);
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: var(--space-md);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            background: var(--bg);
+            color: var(--text);
+            font-size: var(--font-size-base);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Success animation */
+        .success-animation {
+            text-align: center;
+            padding: var(--space-2xl);
+        }
+
+        .success-checkmark {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--success);
+            margin: 0 auto var(--space-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: successPulse 0.6s ease-out;
+        }
+
+        .success-checkmark::after {
+            content: '✓';
+            color: white;
+            font-size: var(--font-size-2xl);
+            font-weight: bold;
+        }
+
+        @keyframes successPulse {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                padding: var(--space-lg);
+            }
+
+            .professionals-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+
+            .professional-card {
+                padding: var(--space-lg);
+            }
+
+            .professional-actions {
+                flex-direction: column;
+            }
+
+            .service-toggle-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-indicators {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .back-btn {
+                position: relative;
+                margin-bottom: var(--space-lg);
+            }
+
+            .header h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Dark mode enhancements */
+        [data-theme="dark"] .professional-card {
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        [data-theme="dark"] .modal-content {
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        /* Accessibility enhancements */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* High contrast mode */
+        @media (prefers-contrast: high) {
+            :root {
+                --border: #000000;
+                --text: #000000;
+                --bg: #ffffff;
+            }
+
+            [data-theme="dark"] {
+                --border: #ffffff;
+                --text: #ffffff;
+                --bg: #000000;
+            }
+        }
+
+        /* CSS Variables for spacing and typography */
+        :root {
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 1.875rem;
+            --border-radius: 12px;
+        }
+
+        /* Pulse animation */
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="light">
+    <div class="container">
+        <!-- Enhanced header with back button and improved styling -->
+        <div class="header">
+            <a href="index.html" class="back-btn" aria-label="Go back to dashboard">
+                <span>←</span>
+                <span>Back to Dashboard</span>
+            </a>
+            <h1>Book Your Mental Health Appointment</h1>
+            <p>Connect with verified mental health professionals. Choose from free intern sessions or premium professional consultations with experienced doctors.</p>
+        </div>
+
+        <!-- Enhanced trust indicators section -->
+        <div class="trust-indicators">
+            <div class="trust-indicator">
+                <div class="trust-number" style="color: var(--success);">500+</div>
+                <div class="trust-text">Verified Professionals</div>
+            </div>
+            <div class="trust-indicator">
+                <div class="trust-number" style="color: var(--primary);">10,000+</div>
+                <div class="trust-text">Successful Sessions</div>
+            </div>
+            <div class="trust-indicator">
+                <div class="trust-number" style="color: var(--warning);">4.9★</div>
+                <div class="trust-text">Average Rating</div>
+            </div>
+            <div class="trust-indicator">
+                <div class="trust-number" style="color: var(--secondary);">24/7</div>
+                <div class="trust-text">Support Available</div>
+            </div>
+        </div>
+
+        <!-- Enhanced service toggle with urgent care option -->
+        <div class="service-toggle-bar">
+            <button class="service-toggle active" data-service="regular" aria-label="Regular doctors - Free sessions">
+                <span class="service-icon">🩺</span>
+                <span>Regular Doctors (Free)</span>
+            </button>
+            <button class="service-toggle" data-service="professional" aria-label="Professional doctors - Paid sessions">
+                <span class="service-icon">👨‍⚕️</span>
+                <span>Professional Doctors (₹499-₹699)</span>
+            </button>
+            <button class="service-toggle urgent-toggle" data-service="urgent" aria-label="Urgent care - Immediate help">
+                <span class="service-icon">🚨</span>
+                <span>Talk Now (Urgent)</span>
+            </button>
+        </div>
+
+        <!-- Enhanced filters section -->
+        <div class="filters-section">
+            <h3>Find Your Perfect Match</h3>
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="specialization">Specialization</label>
+                    <select id="specialization" aria-label="Select specialization">
+                        <option value="">All Specializations</option>
+                        <option value="anxiety">Anxiety & Stress</option>
+                        <option value="depression">Depression</option>
+                        <option value="relationships">Relationships</option>
+                        <option value="trauma">Trauma & PTSD</option>
+                        <option value="addiction">Addiction</option>
+                        <option value="family">Family Therapy</option>
+                        <option value="career">Career Counseling</option>
+                        <option value="grief">Grief & Loss</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="language">Language</label>
+                    <select id="language" aria-label="Select language">
+                        <option value="">All Languages</option>
+                        <option value="english">English</option>
+                        <option value="hindi">Hindi</option>
+                        <option value="bengali">Bengali</option>
+                        <option value="tamil">Tamil</option>
+                        <option value="telugu">Telugu</option>
+                        <option value="marathi">Marathi</option>
+                        <option value="gujarati">Gujarati</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="availability">Availability</label>
+                    <select id="availability" aria-label="Select availability">
+                        <option value="">Any Time</option>
+                        <option value="now">Available Now</option>
+                        <option value="today">Today</option>
+                        <option value="tomorrow">Tomorrow</option>
+                        <option value="week">This Week</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="gender">Gender Preference</label>
+                    <select id="gender" aria-label="Select gender preference">
+                        <option value="">No Preference</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="non-binary">Non-Binary</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enhanced professionals grid with comprehensive profiles -->
+        <div class="professionals-grid" id="professionalsGrid">
+            <!-- Regular Doctors (Free) -->
+            <div class="professional-card regular-service" data-service="regular">
+                <div class="price-ribbon">FREE</div>
+                <div class="professional-header">
+                    <div class="professional-avatar">DR</div>
+                    <div class="professional-info">
+                        <h3>Dr. Rahul Sharma</h3>
+                        <div class="specialization">Anxiety & Depression Specialist</div>
+                        <div class="experience">Intern Doctor • 2 years experience</div>
+                    </div>
+                </div>
+                <div class="professional-badges">
+                    <span class="badge verified">✓ Verified</span>
+                    <span class="badge available">🟢 Available Now</span>
+                    <span class="badge intern-doctor">Intern Doctor</span>
+                </div>
+                <div class="professional-rating">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">☆</span>
+                    </div>
+                    <span class="rating-text">4.2 (89 reviews)</span>
+                </div>
+                <div class="professional-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Languages:</span>
+                        <span class="detail-value">English, Hindi</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Session Duration:</span>
+                        <span class="detail-value">45 minutes</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Next Available:</span>
+                        <span class="detail-value">Today 3:00 PM</span>
+                    </div>
+                </div>
+                <div class="professional-bio">
+                    Specializes in helping young adults with anxiety and depression. Passionate about cognitive behavioral therapy and mindfulness techniques.
+                </div>
+                <div class="pricing">
+                    <span class="price free">FREE</span>
+                    <span style="color: var(--text-muted);">Intern Session</span>
+                </div>
+                <div class="professional-actions">
+                    <button class="btn btn-primary" onclick="bookAppointment('Dr. Rahul Sharma', 'free')">
+                        <span>📅</span>
+                        <span>Book Free Session</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="viewProfile('Dr. Rahul Sharma')">
+                        <span>👁️</span>
+                        <span>View Profile</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="professional-card regular-service" data-service="regular">
+                <div class="price-ribbon">FREE</div>
+                <div class="professional-header">
+                    <div class="professional-avatar">AP</div>
+                    <div class="professional-info">
+                        <h3>Dr. Anita Patel</h3>
+                        <div class="specialization">Relationship Counselor</div>
+                        <div class="experience">Intern Doctor • 1.5 years experience</div>
+                    </div>
+                </div>
+                <div class="professional-badges">
+                    <span class="badge verified">✓ Verified</span>
+                    <span class="badge available">🟢 Available Now</span>
+                    <span class="badge intern-doctor">Intern Doctor</span>
+                </div>
+                <div class="professional-rating">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <span class="rating-text">4.7 (156 reviews)</span>
+                </div>
+                <div class="professional-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Languages:</span>
+                        <span class="detail-value">English, Hindi, Gujarati</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Session Duration:</span>
+                        <span class="detail-value">45 minutes</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Next Available:</span>
+                        <span class="detail-value">Tomorrow 10:00 AM</span>
+                    </div>
+                </div>
+                <div class="professional-bio">
+                    Focuses on couples therapy and relationship issues. Experienced in helping individuals navigate complex emotional situations.
+                </div>
+                <div class="pricing">
+                    <span class="price free">FREE</span>
+                    <span style="color: var(--text-muted);">Intern Session</span>
+                </div>
+                <div class="professional-actions">
+                    <button class="btn btn-primary" onclick="bookAppointment('Dr. Anita Patel', 'free')">
+                        <span>📅</span>
+                        <span>Book Free Session</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="viewProfile('Dr. Anita Patel')">
+                        <span>👁️</span>
+                        <span>View Profile</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Professional Doctors (Paid) -->
+            <div class="professional-card premium professional-service" data-service="professional" style="display: none;">
+                <div class="professional-header">
+                    <div class="professional-avatar">SK</div>
+                    <div class="professional-info">
+                        <h3>Dr. Suresh Kumar</h3>
+                        <div class="specialization">Clinical Psychologist</div>
+                        <div class="experience">Senior Professional • 15 years experience</div>
+                    </div>
+                </div>
+                <div class="professional-badges">
+                    <span class="badge verified">✓ Verified</span>
+                    <span class="badge top-rated">⭐ Top Rated</span>
+                    <span class="badge available">🟢 Available Now</span>
+                </div>
+                <div class="professional-rating">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <span class="rating-text">4.9 (324 reviews)</span>
+                </div>
+                <div class="professional-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Languages:</span>
+                        <span class="detail-value">English, Hindi, Tamil</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Session Duration:</span>
+                        <span class="detail-value">60 minutes</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Next Available:</span>
+                        <span class="detail-value">Today 4:00 PM</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Credentials:</span>
+                        <span class="detail-value">PhD, Licensed</span>
+                    </div>
+                </div>
+                <div class="professional-bio">
+                    Senior clinical psychologist with expertise in trauma therapy, PTSD, and severe depression. Published researcher with 15+ years of clinical experience.
+                </div>
+                <div class="pricing">
+                    <span class="price">₹699</span>
+                    <span style="color: var(--text-muted);">per session</span>
+                </div>
+                <div class="professional-actions">
+                    <button class="btn btn-primary" onclick="bookAppointment('Dr. Suresh Kumar', 'paid', 699)">
+                        <span>💳</span>
+                        <span>Book Session ₹699</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="viewProfile('Dr. Suresh Kumar')">
+                        <span>👁️</span>
+                        <span>View Profile</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="professional-card premium professional-service" data-service="professional" style="display: none;">
+                <div class="professional-header">
+                    <div class="professional-avatar">MG</div>
+                    <div class="professional-info">
+                        <h3>Dr. Maya Gupta</h3>
+                        <div class="specialization">Psychiatrist</div>
+                        <div class="experience">Senior Professional • 12 years experience</div>
+                    </div>
+                </div>
+                <div class="professional-badges">
+                    <span class="badge verified">✓ Verified</span>
+                    <span class="badge top-rated">⭐ Top Rated</span>
+                </div>
+                <div class="professional-rating">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <span class="rating-text">4.8 (267 reviews)</span>
+                </div>
+                <div class="professional-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Languages:</span>
+                        <span class="detail-value">English, Hindi, Bengali</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Session Duration:</span>
+                        <span class="detail-value">50 minutes</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Next Available:</span>
+                        <span class="detail-value">Tomorrow 2:00 PM</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Credentials:</span>
+                        <span class="detail-value">MD, Board Certified</span>
+                    </div>
+                </div>
+                <div class="professional-bio">
+                    Board-certified psychiatrist specializing in anxiety disorders, bipolar disorder, and medication management. Combines therapy with psychiatric care.
+                </div>
+                <div class="pricing">
+                    <span class="price">₹599</span>
+                    <span style="color: var(--text-muted);">per session</span>
+                </div>
+                <div class="professional-actions">
+                    <button class="btn btn-primary" onclick="bookAppointment('Dr. Maya Gupta', 'paid', 599)">
+                        <span>💳</span>
+                        <span>Book Session ₹599</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="viewProfile('Dr. Maya Gupta')">
+                        <span>👁️</span>
+                        <span>View Profile</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Urgent Care Professionals -->
+            <div class="professional-card urgent-service" data-service="urgent" style="display: none;">
+                <div class="professional-header">
+                    <div class="professional-avatar" style="background: var(--error);">UC</div>
+                    <div class="professional-info">
+                        <h3>Urgent Care Team</h3>
+                        <div class="specialization">Crisis Intervention Specialists</div>
+                        <div class="experience">Available 24/7 • Immediate Support</div>
+                    </div>
+                </div>
+                <div class="professional-badges">
+                    <span class="badge verified">✓ Verified</span>
+                    <span class="badge available">🟢 Available Now</span>
+                    <span class="badge" style="background: var(--error); color: white;">🚨 Urgent Care</span>
+                </div>
+                <div class="professional-rating">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <span class="rating-text">4.9 (1,234 reviews)</span>
+                </div>
+                <div class="professional-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Response Time:</span>
+                        <span class="detail-value">Under 2 minutes</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Availability:</span>
+                        <span class="detail-value">24/7</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Languages:</span>
+                        <span class="detail-value">All Major Languages</span>
+                    </div>
+                </div>
+                <div class="professional-bio">
+                    Immediate crisis intervention and emotional support. Our trained professionals are available 24/7 for urgent mental health situations.
+                </div>
+                <div class="pricing">
+                    <span class="price" style="color: var(--error);">₹299</span>
+                    <span style="color: var(--text-muted);">urgent session</span>
+                </div>
+                <div class="professional-actions">
+                    <button class="btn" style="background: var(--error);" onclick="bookUrgentCare()">
+                        <span>🚨</span>
+                        <span>Talk Now - ₹299</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced booking modal with comprehensive form -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Book Appointment</h2>
+                <button class="close-btn" onclick="closeModal('bookingModal')" aria-label="Close modal">&times;</button>
+            </div>
+            <div id="bookingForm">
+                <div class="form-group">
+                    <label for="patientName">Full Name *</label>
+                    <input type="text" id="patientName" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="patientEmail">Email Address *</label>
+                    <input type="email" id="patientEmail" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="patientPhone">Phone Number *</label>
+                    <input type="tel" id="patientPhone" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="patientAge">Age</label>
+                    <input type="number" id="patientAge" min="13" max="100">
+                </div>
+                <div class="form-group">
+                    <label for="appointmentDate">Preferred Date *</label>
+                    <input type="date" id="appointmentDate" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="appointmentTime">Preferred Time *</label>
+                    <select id="appointmentTime" required aria-required="true">
+                        <option value="">Select Time</option>
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                        <option value="17:00">5:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sessionType">Session Type</label>
+                    <select id="sessionType">
+                        <option value="video">Video Call (Recommended)</option>
+                        <option value="audio">Audio Call</option>
+                        <option value="chat">Text Chat</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="concerns">What would you like to discuss? *</label>
+                    <textarea id="concerns" placeholder="Please describe your concerns or what you'd like to work on..." required aria-required="true"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="previousTherapy">Have you had therapy before?</label>
+                    <select id="previousTherapy">
+                        <option value="">Prefer not to say</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="privacyConsent" required aria-required="true">
+                        I agree to the <a href="#" style="color: var(--primary);">Privacy Policy</a> and <a href="#" style="color: var(--primary);">Terms of Service</a> *
+                    </label>
+                </div>
+                <div class="professional-actions">
+                    <button class="btn btn-primary" onclick="confirmBooking()" id="confirmBookingBtn">
+                        <span>✓</span>
+                        <span>Confirm Booking</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeModal('bookingModal')">
+                        <span>✕</span>
+                        <span>Cancel</span>
+                    </button>
+                </div>
+            </div>
+            <div id="successMessage" style="display: none;">
+                <div class="success-animation">
+                    <div class="success-checkmark"></div>
+                    <h3>Booking Confirmed!</h3>
+                    <p>Your appointment has been successfully booked. You'll receive a confirmation email shortly.</p>
+                    <button class="btn btn-primary" onclick="closeModal('bookingModal')" style="margin-top: var(--space-lg);">
+                        <span>✓</span>
+                        <span>Done</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced profile modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Professional Profile</h2>
+                <button class="close-btn" onclick="closeModal('profileModal')" aria-label="Close modal">&times;</button>
+            </div>
+            <div id="profileContent">
+                <!-- Profile content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced JavaScript with comprehensive functionality -->
+    <script>
+        // Global variables
+        let currentService = 'regular';
+        let currentDoctor = '';
+        let currentPrice = 0;
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeFilters();
+            initializeDatePicker();
+            setupAccessibility();
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointmentDate').min = today;
+        });
+
+        // Service toggle functionality
+        document.querySelectorAll('.service-toggle').forEach(button => {
+            button.addEventListener('click', function() {
+                const service = this.dataset.service;
+                switchService(service);
+            });
+        });
+
+        function switchService(service) {
+            currentService = service;
+            
+            // Update active toggle
+            document.querySelectorAll('.service-toggle').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-service="${service}"]`).classList.add('active');
+            
+            // Show/hide relevant professionals
+            document.querySelectorAll('.professional-card').forEach(card => {
+                if (card.classList.contains(`${service}-service`)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Update page title and description based on service
+            updatePageContent(service);
+        }
+
+        function updatePageContent(service) {
+            const header = document.querySelector('.header h1');
+            const description = document.querySelector('.header p');
+            
+            switch(service) {
+                case 'regular':
+                    header.textContent = 'Book Your Mental Health Appointment';
+                    description.textContent = 'Connect with verified mental health professionals. Choose from free intern sessions or premium professional consultations with experienced doctors.';
+                    break;
+                case 'professional':
+                    header.textContent = 'Book Professional Mental Health Consultation';
+                    description.textContent = 'Get expert care from experienced mental health professionals. Premium consultations with licensed doctors and specialists.';
+                    break;
+                case 'urgent':
+                    header.textContent = 'Urgent Mental Health Support';
+                    description.textContent = 'Immediate crisis intervention and emotional support available 24/7. Get help when you need it most.';
+                    break;
+            }
+        }
+
+        // Filter functionality
+        function initializeFilters() {
+            const filters = ['specialization', 'language', 'availability', 'gender'];
+            
+            filters.forEach(filterId => {
+                document.getElementById(filterId).addEventListener('change', applyFilters);
+            });
+        }
+
+        function applyFilters() {
+            const specialization = document.getElementById('specialization').value;
+            const language = document.getElementById('language').value;
+            const availability = document.getElementById('availability').value;
+            const gender = document.getElementById('gender').value;
+            
+            // Filter logic would go here
+            // For demo purposes, we'll just show all cards
+            console.log('Filters applied:', { specialization, language, availability, gender });
+        }
+
+        // Booking functionality
+        function bookAppointment(doctorName, type, price = 0) {
+            currentDoctor = doctorName;
+            currentPrice = price;
+            
+            document.getElementById('bookingModal').style.display = 'flex';
+            document.querySelector('.modal-title').textContent = `Book Appointment with ${doctorName}`;
+            
+            // Update confirm button text
+            const confirmBtn = document.getElementById('confirmBookingBtn');
+            if (type === 'free') {
+                confirmBtn.innerHTML = '<span>✓</span><span>Confirm Free Session</span>';
+            } else {
+                confirmBtn.innerHTML = `<span>💳</span><span>Pay ₹${price} & Confirm</span>`;
+            }
+        }
+
+        function bookUrgentCare() {
+            // For urgent care, we might want to skip the form and connect immediately
+            if (confirm('This will connect you immediately with our crisis intervention team. Continue?')) {
+                showSuccessMessage('Connecting you now...', 'You will be connected with a crisis counselor within 2 minutes.');
+            }
+        }
+
+        function confirmBooking() {
+            // Validate form
+            const requiredFields = ['patientName', 'patientEmail', 'patientPhone', 'appointmentDate', 'appointmentTime', 'concerns'];
+            let isValid = true;
+            
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    field.style.borderColor = 'var(--error)';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = 'var(--border)';
+                }
+            });
+            
+            // Check privacy consent
+            if (!document.getElementById('privacyConsent').checked) {
+                alert('Please accept the Privacy Policy and Terms of Service to continue.');
+                return;
+            }
+            
+            if (!isValid) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Simulate booking process
+            const confirmBtn = document.getElementById('confirmBookingBtn');
+            confirmBtn.innerHTML = '<span>⏳</span><span>Processing...</span>';
+            confirmBtn.disabled = true;
+            
+            setTimeout(() => {
+                showSuccessMessage();
+            }, 2000);
+        }
+
+        function showSuccessMessage(title = 'Booking Confirmed!', message = 'Your appointment has been successfully booked. You\'ll receive a confirmation email shortly.') {
+            document.getElementById('bookingForm').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Update success message if custom
+            if (title !== 'Booking Confirmed!') {
+                document.querySelector('#successMessage h3').textContent = title;
+                document.querySelector('#successMessage p').textContent = message;
+            }
+        }
+
+        // Profile viewing
+        function viewProfile(doctorName) {
+            document.getElementById('profileModal').style.display = 'flex';
+            
+            // Populate profile content (this would normally come from a database)
+            const profileContent = document.getElementById('profileContent');
+            profileContent.innerHTML = `
+                <div style="text-align: center; padding: var(--space-xl);">
+                    <div class="professional-avatar" style="margin: 0 auto var(--space-lg);">${doctorName.split(' ').map(n => n[0]).join('')}</div>
+                    <h3>${doctorName}</h3>
+                    <p style="color: var(--text-muted); margin-bottom: var(--space-lg);">Detailed profile information would be displayed here, including education, certifications, approach to therapy, and patient testimonials.</p>
+                    <button class="btn btn-primary" onclick="closeModal('profileModal')">Close Profile</button>
+                </div>
+            `;
+        }
+
+        // Modal management
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            
+            // Reset booking form if closing booking modal
+            if (modalId === 'bookingModal') {
+                document.getElementById('bookingForm').style.display = 'block';
+                document.getElementById('successMessage').style.display = 'none';
+                document.getElementById('confirmBookingBtn').disabled = false;
+                document.getElementById('confirmBookingBtn').innerHTML = '<span>✓</span><span>Confirm Booking</span>';
+            }
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        });
+
+        // Date picker initialization
+        function initializeDatePicker() {
+            const dateInput = document.getElementById('appointmentDate');
+            const today = new Date();
+            const maxDate = new Date();
+            maxDate.setMonth(maxDate.getMonth() + 3); // Allow booking up to 3 months ahead
+            
+            dateInput.min = today.toISOString().split('T')[0];
+            dateInput.max = maxDate.toISOString().split('T')[0];
+        }
+
+        // Accessibility enhancements
+        function setupAccessibility() {
+            // Keyboard navigation for cards
+            document.querySelectorAll('.professional-card').forEach(card => {
+                card.setAttribute('tabindex', '0');
+                card.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        const bookBtn = card.querySelector('.btn-primary');
+                        if (bookBtn) bookBtn.click();
+                    }
+                });
+            });
+            
+            // Escape key to close modals
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.modal').forEach(modal => {
+                        if (modal.style.display === 'flex') {
+                            modal.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        }
+
+        // Performance optimizations
+        function lazyLoadImages() {
+            const images = document.querySelectorAll('img[data-src]');
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.removeAttribute('data-src');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+            
+            images.forEach(img => imageObserver.observe(img));
+        }
+
+        // Initialize lazy loading when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', lazyLoadImages);
+        } else {
+            lazyLoadImages();
+        }
+
+        // Service worker registration for offline support
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(registration => console.log('SW registered'))
+                .catch(error => console.log('SW registration failed'));
+        }
+
+        // Analytics and tracking (placeholder)
+        function trackEvent(eventName, properties) {
+            console.log('Event tracked:', eventName, properties);
+            // Integration with analytics service would go here
+        }
+
+        // Track booking attempts
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function() {
+                trackEvent('booking_attempt', {
+                    doctor: currentDoctor,
+                    service: currentService,
+                    price: currentPrice
+                });
+            });
+        });
+    </script>
+</body>
+</html>
